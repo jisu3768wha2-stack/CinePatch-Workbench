@@ -5,9 +5,10 @@ Copyright (c) 2026 CinePatchWorkbench Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of the CinePatchWorkbench first-party software and associated documentation files
-(including all first-party Python modules in `patch_hub/`, `core/`, `scripts/`,
-and `tests/`, Web Workbench HTML/CSS/JavaScript in `web/`, first-party shell
-launchers, and C# Windows launcher/setup/uninstaller sources in `installer/`),
+(including all first-party Python modules in `patch_hub/`, `core/`, `engine/`,
+`scripts/`, and `tests/`, Web Workbench HTML/CSS/JavaScript in `web/`,
+first-party shell launchers, and C# Windows launcher/setup/uninstaller sources
+in `installer/`),
 to deal in the Software without restriction, including without limitation the
 rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
 sell copies of the Software, and to permit persons to whom the Software is
@@ -33,8 +34,14 @@ and standalone FFmpeg / PyAV media codecs under their respective licenses:
       * SAM 2.1 Hiera Tiny & Base+ (Apache-2.0, Meta Platforms, Inc.)
       * YuNet `face_detection_yunet_2023mar.onnx` (MIT, Shiqi Yu / OpenCV Zoo)
       * OpenCV Frontal Face Haar Cascade (BSD-3-Clause / Intel OpenCV License)
-  - Browser Runtime:
+  - Browser Runtime & Optional Extension (`browser/`):
       * Unmodified Mozilla Firefox ESR (MPL-2.0; see `licenses/MPL-2.0.txt`)
+      * Bundled multi-account browser extension (`browser/ext/flow-ext.xpi`),
+        MCP bridge scripts (`browser/tools/`), and prompt skills
+        (`browser/skills/`) are derived from external upstream projects and are
+        NOT covered by the first-party MIT grant above. Verify upstream
+        authorization and third-party model/workflow licenses (including Colab
+        MiniMax H3 community terms) before commercial redistribution.
   - Media Codecs & Containers:
       * Standalone FFmpeg 7.1 & PyAV 18.1.0 (BSD-3-Clause Python wrapper with
         GPLv3 codec libraries; see `licenses/GPL-3.0.txt`)

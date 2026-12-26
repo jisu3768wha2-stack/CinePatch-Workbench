@@ -1,4 +1,4 @@
-# 影视补丁工作台 v1.0.0 (CinePatch Workbench) — 视频局部精修与多账号 AI 协同工作台
+# 影视补丁工作台 v1.0.0 (CinePatchWorkbench) — 视频局部精修与多账号 AI 协同工作台
 
 > **快速查阅**：
 > - 人类快速上手、双平台一键安装、远端自动更新、火狐直连与云端指南 → [使用说明书_快速上手与云端指南.md](./使用说明书_快速上手与云端指南.md)
@@ -6,7 +6,7 @@
 > - 本项目开源许可证（MIT License）→ [LICENSE](./LICENSE)
 > - 第三方开源组件、AI 模型权重与商标合规清单 → [THIRD_PARTY_LICENSES.txt](./THIRD_PARTY_LICENSES.txt)
 
-**影视补丁工作台 v1.0.0 (`CinePatch Workbench`)** 将局部备料、多平台 AI 生成协同（Google Flow / Nano Banana / 即梦 Seedance / Higgsfield / Colab H3 / RunningHub / Muses / ChatGPT）与影视级 10-bit 4K/超 4K 无痕合成彻底融合为一个精炼、零冗余、100% 开源版权合规的**统一单引擎桌面工作台**，提供 **Windows x64 单文件原生图形安装包 (`.exe`)**、**macOS Apple Silicon 原生应用包 (`.app`)** 与**内置远端版本检测与用户可控热更新**。
+**影视补丁工作台 v1.0.0 (`CinePatchWorkbench`)** 将局部备料、多平台 AI 生成协同（Google Flow / Nano Banana / Dreamina 国际版 Seedance / Higgsfield / Colab H3 / RunningHub 国际版 / Muses / ChatGPT）与影视级 10-bit 4K/超 4K 无痕合成彻底融合为一个精炼、零冗余的**统一单引擎桌面工作台**，提供 **Windows x64 单文件原生图形安装包 (`.exe`)**、**macOS Apple Silicon 原生应用包 (`.app`)** 与**内置远端版本检测与用户可控热更新**。
 
 ---
 
@@ -23,12 +23,12 @@
 - **全程安全校验与秒级无损升级**：仅允许 HTTPS 白名单域名（防 SSRF 重定向校验）→ 流式下载并**强制核对 `SHA256SUMS.txt`** → 校验通过后由用户点击「立即无损安装更新」，几 MB 增量包数秒原地升级，**100% 保留用户 `projects/`、`user_data/`、PyTorch 运行库与 `config/settings.json`**。
 
 ### 3. 双平台单文件一键安装（无分卷）、无损升级与安全卸载
-- **Windows 10 / 11 x64 单文件原生安装向导 (`CinePatch_Workbench_v1.0.0_Setup_Windows_x64.exe`，约 800 MB 单文件)**：
+- **Windows 10 / 11 x64 单文件原生安装向导 (`CinePatchWorkbench_v1.0.0_Setup_Windows_x64.exe`，约 760 MB 单文件)**：
   - 内置完整 Python 3.13.12、OpenCV 5.0、FFmpeg 7.1、PyAV、FastAPI、SAM 2.1 Tiny/Base-Plus 与 YuNet 权重、以及官方原版 Mozilla Firefox ESR + `flow-ext.xpi v2.1.2`（含 **方案 A 局补帧格** 全套图标）。
-  - 首次安装自动探测 NVIDIA GPU / CPU 并通过纯 Python 校验官方 SHA-256 装配 PyTorch 运行库（无损升级时自动复用已有 PyTorch，零重复下载）；默认安装至 `%LOCALAPPDATA%\Programs\PatchHub`（免 UAC 管理员提权）。
-  - 安装后提供原生无黑框启动器 **`影视补丁工作台.exe`**（及兼容入口 `PatchHub.exe`）与安全保护用户数据的 **`Uninstall_PatchHub.exe`**。
-- **macOS 14 / 15 / 26 Apple Silicon 原生应用包 (`CinePatch_Workbench_v1.0.0_macOS_AppleSilicon_Installer.zip`，约 432 MB 单文件)**：
-  - 内含完整 **`PatchHub.app`**（高清 Apple `.icns` 图标、ARM64 `Info.plist`、零 Windows 二进制污染）、**`双击安装_Install_PatchHub.command`**（自动清隔离属性、装配 ARM64 MPS `.venv` 与官方 Firefox ESR）以及 **`卸载_Uninstall_PatchHub.command`**。
+  - 首次安装自动探测 NVIDIA GPU / CPU 并通过纯 Python 校验官方 SHA-256 装配 PyTorch 运行库（无损升级时自动复用已有 PyTorch，零重复下载）；默认安装至 `%LOCALAPPDATA%\Programs\CinePatchWorkbench`（免 UAC 管理员提权）。
+  - 安装后提供原生无黑框启动器 **`CinePatchWorkbench.exe`** 与安全保护用户数据的 **`Uninstall_CinePatchWorkbench.exe`**。
+- **macOS 14 / 15 / 26 Apple Silicon 原生应用包 (`CinePatchWorkbench_v1.0.0_macOS_AppleSilicon.zip`，约 432 MB 单文件)**：
+  - 内含完整 **`CinePatchWorkbench.app`**（高清 Apple `.icns` 图标、ARM64 `Info.plist`、零 Windows 二进制污染）、**`Install_CinePatchWorkbench.command`**（自动清隔离属性、装配 ARM64 MPS `.venv` 与官方 Firefox ESR）以及 **`Uninstall_CinePatchWorkbench.command`**。
 
 ### 4. 全栈安全加固与 100% 开源版权/商标合规体系
 - **纵深安全防护**：全套 159 项自动化回归与安全测试通过；KDBX 纯内存只读解析器（MIT，替代 GPL `pykeepass`）内置 Argon2/AES-KDF 算力上限、64 MiB 流式 GZip 防炸弹与 XML 实体注入拦截；本地 API 强制校验 `Host`、`X-PatchHub-Token` CSRF 令牌与 `Cache-Control: no-store`；云端审片台强制 MIME 白名单 + `CSP sandbox` 杜绝存储型 XSS；Windows 卸载器使用环境变量 + `-LiteralPath` 消除命令注入风险。
@@ -39,22 +39,22 @@
 ## 快速安装与启动
 
 ### Windows 10 / 11 (x64 · CUDA / NVENC)
-1. 从 [GitHub Releases](https://github.com/jisu3768wha2-stack/CinePatch-Workbench/releases/latest) 下载单文件安装包 **`CinePatch_Workbench_v1.0.0_Setup_Windows_x64.exe`**。
+1. 从 [GitHub Releases](https://github.com/jisu3768wha2-stack/CinePatch-Workbench/releases/latest) 下载单文件安装包 **`CinePatchWorkbench_v1.0.0_Setup_Windows_x64.exe`**。
 2. 双击按向导一键完成安装（已安装旧版时自动进入无损升级模式）。
-3. 从桌面或开始菜单点击 **`影视补丁工作台`** 启动（无黑框，独立桌面窗口）；后续有新版本时直接在软件顶部点击 **「检查更新」** 即可在线无损迭代。
+3. 从桌面或开始菜单点击 **`影视补丁工作台`**（根目录 **`CinePatchWorkbench.exe`**）启动（无黑框，独立桌面窗口）；后续有新版本时直接在软件顶部点击 **「检查更新」** 即可在线无损迭代。
 - **常用命令行 / 企业静默部署**：
   ```cmd
-  影视补丁工作台.exe                                   # 启动独立桌面应用窗口 (默认端口 19880)
+  CinePatchWorkbench.exe                               # 启动独立桌面应用窗口 (默认端口 19880)
   启动工作台_Windows.cmd doctor                        # 检查引擎、GPU/CUDA、SAM 2.1、YuNet 与火狐直连
   启动工作台_Windows.cmd serve                         # 仅启动本地 HTTP 服务 (127.0.0.1:19880)
   启动工作台_Windows.cmd test                          # 运行 pytest 全量回归与安全合规测试
-  CinePatch_Workbench_v1.0.0_Setup_Windows_x64.exe /VERIFY
-  CinePatch_Workbench_v1.0.0_Setup_Windows_x64.exe /S /D=D:\Tools\CinePatch
+  CinePatchWorkbench_v1.0.0_Setup_Windows_x64.exe /VERIFY
+  CinePatchWorkbench_v1.0.0_Setup_Windows_x64.exe /S /D=D:\Tools\CinePatch
   ```
 
 ### macOS 14 / 15 / 26 (Apple Silicon M1–M4 · MPS / VideoToolbox)
-1. 从 [GitHub Releases](https://github.com/jisu3768wha2-stack/CinePatch-Workbench/releases/latest) 下载 **`CinePatch_Workbench_v1.0.0_macOS_AppleSilicon_Installer.zip`** 并解压。
-2. 双击 **`双击安装_Install_PatchHub.command`**，自动安装应用至 `/Applications`、装配 ARM64 MPS 运行环境与官方 Mozilla Firefox ESR 并启动工作台。
+1. 从 [GitHub Releases](https://github.com/jisu3768wha2-stack/CinePatch-Workbench/releases/latest) 下载 **`CinePatchWorkbench_v1.0.0_macOS_AppleSilicon.zip`** 并解压。
+2. 双击 **`Install_CinePatchWorkbench.command`**，自动安装应用至 `/Applications/CinePatchWorkbench.app`、装配 ARM64 MPS 运行环境与官方 Mozilla Firefox ESR 并启动工作台。
 3. 日常直接从 **「应用程序 / 启动台」** 点击图标启动；后续版本同样支持软件内一键远端更新。
 
 ---
@@ -63,7 +63,7 @@
 
 ```text
 CinePatch-Workbench/
-├── PatchHub.exe                       # Windows x64 原生无窗口桌面启动器（安装时同步提供 影视补丁工作台.exe）
+├── CinePatchWorkbench.exe             # Windows x64 原生无窗口桌面启动器
 ├── 启动工作台_Windows.cmd             # Windows 命令行与桌面工作台入口
 ├── 启动工作台_macOS.command           # macOS 桌面窗口一键入口 (LF)
 ├── 安装与启动_macOS.command           # macOS Apple Silicon 环境装配脚本

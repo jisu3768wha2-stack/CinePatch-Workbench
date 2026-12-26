@@ -3,11 +3,13 @@ CinePatchWorkbench (影视补丁工作台) v1.0.0 — Third-Party Software, AI M
 
 CinePatchWorkbench (影视补丁工作台) v1.0.0 is an open-source cross-platform video local-patch generation,
 10-bit color-locked compositing, and multi-account browser orchestration suite.
-All CinePatchWorkbench first-party code (`patch_hub/`, `core/`, `web/`, `scripts/`,
-`tests/`, and `installer/`) is licensed under the permissive MIT License (see
-`LICENSE` in the root directory) and shipped in 100% plain-text source form so
-packaging, upgrading, and long-term maintenance remain completely free of
-copyright, trademark, or hidden license traps ("封装、升级、维护均无版权问题").
+All CinePatchWorkbench first-party code (`patch_hub/`, `core/`, `engine/`,
+`web/`, `scripts/`, `tests/`, and `installer/`) is licensed under the permissive
+MIT License (see `LICENSE` in the root directory). Third-party runtimes,
+optional browser extension components in `browser/`, and external AI workflows
+remain governed by their respective upstream terms detailed below.
+Verbatim official license texts are provided in `licenses/Apache-2.0.txt`,
+`licenses/MPL-2.0.txt`, and `licenses/GPL-3.0.txt`.
 
 Machine-verifiable compliance and live Software Bill of Materials (`SBOM_LICENSES.json`)
 can be audited at any time via `python scripts/audit_compliance.py` or `GET /api/compliance`.
@@ -67,6 +69,8 @@ and are hash-verified by `scripts/audit_compliance.py`:
 
 - Depth-Anything-V2-Small (Optional On-Demand Only, Not Bundled by Default)
   * Model ID: `depth-anything/Depth-Anything-V2-Small-hf`
+  * Pinned Revision: `5426e4f0f36572d16453bbda7a8389317b1bef99`
+  * Expected Weight SHA-256: `3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70`
   * License: Apache License 2.0 (Small variant ONLY; CC-BY-NC-4.0 Base/Large/Giant are banned)
   * Upstream: https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf
 
@@ -100,9 +104,29 @@ and are hash-verified by `scripts/audit_compliance.py`:
     Mozilla Foundation or Mozilla Corporation. "Mozilla" and "Firefox" are
     registered trademarks of the Mozilla Foundation.
 
-- Bundled Multi-Account Extension (`browser/ext/flow-ext.xpi`, v2.1.2)
-  * First-party automation extension with external auto-update feed disabled
-    (`DEFAULT_UPDATE_FEED_URL = ''`) and zero embedded `.wasm` binaries.
+- Bundled Multi-Account Extension (`browser/ext/flow-ext.xpi`, v2.1.2),
+  MCP Tools (`browser/tools/`), and Prompt Skills (`browser/skills/`)
+  * Provenance & License Notice: Derived from external upstream Firefox
+    multi-account automation tooling (not first-party MIT code). External
+    auto-update feed (`DEFAULT_UPDATE_FEED_URL = ''`), embedded `.wasm`
+    binaries, `dns.alidns.com`, `runninghub.cn`, and retired `dola.com` links
+    have been removed.
+  * Colab H3 Workflow & Commercial Redistribution Warning: `src/colab-workflow.js`
+    and `src/colab-workflow-l4.js` inside `flow-ext.xpi` reference third-party
+    Colab-downloaded models (including MiniMax H3 Community License weights with
+    regional exclusions for US/EU/UK/KR, and third-party ComfyUI nodes such as
+    GPL-3.0 `ComfyUI` / `ComfyUI-VideoHelperSuite` / `ComfyUI-KJNodes` and
+    unlicensed repositories). Do NOT commercially redistribute `browser/` or run
+    the Colab H3 workflow commercially without obtaining explicit upstream
+    copyright and regional model authorizations.
+
+- External Cloud AI Services (User-Authenticated; No Bundled Weights or Keys)
+  * Supported platforms include Google Flow, Nano Banana, Google Gemini, Google
+    Vids, Dreamina (CapCut International, `dreamina.capcut.com`), Higgsfield,
+    RunningHub (`runninghub.ai`), ElevenLabs, Muse AI, and ChatGPT.
+  * Commercial rights to generated assets, API/automation access rules, and
+    multi-account policies are governed solely by each provider's Terms of
+    Service and the user's subscription tier.
 
 ------------------------------------------------------------------------------
 4. Standalone FFmpeg 7.1 & PyAV 18.1.0 Media Stack (`GPL-3.0` Compliance)

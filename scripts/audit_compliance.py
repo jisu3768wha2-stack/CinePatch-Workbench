@@ -47,6 +47,163 @@ REQUIRED_LICENSE_FILES: tuple[str, ...] = (
     "licenses/GPL-3.0.txt",
 )
 
+FULL_LICENSE_TEXT_RULES: dict[str, tuple[int, tuple[str, ...]]] = {
+    "licenses/Apache-2.0.txt": (10000, ("Apache License", "Version 2.0, January 2004", "END OF TERMS AND CONDITIONS")),
+    "licenses/MPL-2.0.txt": (
+        15000,
+        ("Mozilla Public License Version 2.0", "Exhibit A - Source Code Form License Notice"),
+    ),
+    "licenses/GPL-3.0.txt": (
+        30000,
+        ("GNU GENERAL PUBLIC LICENSE", "Version 3, 29 June 2007", "END OF TERMS AND CONDITIONS"),
+    ),
+}
+
+ON_DEMAND_AI_MODELS: list[dict[str, Any]] = [
+    {
+        "model_id": "depth-anything/Depth-Anything-V2-Small-hf",
+        "purpose": "Optional on-demand monocular depth estimation (Small variant only)",
+        "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+        "sha256": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70",
+        "license": "Apache-2.0",
+        "commercial_safe": True,
+        "bundled_by_default": False,
+        "source_module": "core/xiufu_modules/depth.py",
+        "notes": "Hard-locked to Small (Apache-2.0); CC-BY-NC-4.0 Base/Large/Giant variants are rejected in code.",
+    }
+]
+
+GPU_RUNTIMES: list[dict[str, Any]] = [
+    {
+        "name": "NVIDIA CUDA 13 & cuDNN 9 Runtime Libraries",
+        "delivery": "Bootstrapped on demand via official PyTorch wheels (scripts/ensure_torch_runtime.py)",
+        "license": "NVIDIA CUDA / cuDNN EULA",
+        "upstream_terms": "https://docs.nvidia.com/cuda/eula/index.html",
+        "notes": "Verify NVIDIA redistribution terms if shipping offline packages containing CUDA/cuDNN DLLs.",
+    }
+]
+
+CLOUD_AI_SERVICES: list[dict[str, Any]] = [
+    {
+        "service": "Google Flow",
+        "models_referenced": ["Omni 1.1 Flash", "Omni 1.2 Flash", "Veo 3.1 Lite"],
+        "commercial_terms": "User-authenticated external service; commercial rights & automation rules depend on Google ToS and subscription tier.",
+    },
+    {
+        "service": "Google Nano Banana",
+        "models_referenced": ["Nano Banana 2.1", "Nano Banana Pro", "Nano Banana 2 Lite"],
+        "commercial_terms": "User-authenticated external service; governed by provider ToS.",
+    },
+    {
+        "service": "Google Gemini",
+        "models_referenced": ["Gemini 3.x Flash (including TTS)"],
+        "commercial_terms": "User-authenticated external service; governed by Google AI / Cloud ToS.",
+    },
+    {
+        "service": "Google Vids",
+        "models_referenced": ["Google Vids Omni"],
+        "commercial_terms": "User-authenticated external service; governed by Google Workspace ToS.",
+    },
+    {
+        "service": "Dreamina (CapCut International)",
+        "models_referenced": ["Seedance 2.0 / 2.5"],
+        "endpoint_scope": "dreamina.capcut.com (international)",
+        "commercial_terms": "User-authenticated external service; governed by CapCut/Dreamina international ToS.",
+    },
+    {
+        "service": "ElevenLabs",
+        "models_referenced": ["eleven_v3", "eleven_multilingual_sts_v2"],
+        "commercial_terms": "User-authenticated external service; paid tier required for commercial output rights.",
+    },
+    {
+        "service": "Higgsfield",
+        "models_referenced": ["Cinema Studio", "Seedance 2.0", "Kling 2.6/3.0", "Wan 2.5", "Veo 3.1"],
+        "commercial_terms": "User-authenticated external service; governed by Higgsfield ToS.",
+    },
+    {
+        "service": "RunningHub (International)",
+        "models_referenced": ["MiniMax H3-RH Enhanced", "ComfyUI workflows"],
+        "endpoint_scope": "runninghub.ai (international)",
+        "commercial_terms": "User-authenticated external service; governed by RunningHub and underlying model licenses.",
+    },
+    {
+        "service": "Muse AI",
+        "models_referenced": ["Muse cloud workflows"],
+        "commercial_terms": "User-authenticated external service; governed by Muse AI ToS.",
+    },
+    {
+        "service": "ChatGPT (OpenAI)",
+        "models_referenced": ["ChatGPT image/chat workflows"],
+        "commercial_terms": "User-authenticated external service; governed by OpenAI ToS.",
+    },
+]
+
+KNOWN_EXT_REPO_LICENSES: dict[str, dict[str, str]] = {
+    "smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models": {
+        "license": "MiniMax H3 Community License (inherited; excludes US/EU/UK/KR)",
+        "commercial_status": "blocked_without_authorization",
+    },
+    "Comfy-Org/MiniMax-H3": {
+        "license": "MiniMax H3 Community License (excludes US/EU/UK/KR)",
+        "commercial_status": "blocked_without_authorization",
+    },
+    "sfumato-ai/MiniMax-H3-INT4": {
+        "license": "Apache-2.0 (component) / subject to MiniMax H3 terms when paired with H3",
+        "commercial_status": "conditional",
+    },
+    "ZhengmingYu/DMAD": {
+        "license": "MiniMax H3 Community License (minimax_h3 LoRA)",
+        "commercial_status": "blocked_without_authorization",
+    },
+    "dseditor/minimax-h3-studio-assets": {
+        "license": "Undeclared (attributed to upstream authors)",
+        "commercial_status": "blocked_without_authorization",
+    },
+    "Comfy-Org/RelayVSR": {
+        "license": "Apache-2.0",
+        "commercial_status": "allowed",
+    },
+    "comfyanonymous/ComfyUI": {
+        "license": "GPL-3.0",
+        "commercial_status": "conditional_runtime_download",
+    },
+    "Kosinkadink/ComfyUI-VideoHelperSuite": {
+        "license": "GPL-3.0",
+        "commercial_status": "conditional_runtime_download",
+    },
+    "kijai/ComfyUI-KJNodes": {
+        "license": "GPL-3.0",
+        "commercial_status": "conditional_runtime_download",
+    },
+    "jjkramhoeft/ComfyUI-Jjk-Nodes": {
+        "license": "MIT",
+        "commercial_status": "allowed",
+    },
+    "yichengup/ComfyUI-YCNodes-MiniMax-H3": {
+        "license": "MIT",
+        "commercial_status": "allowed",
+    },
+    "slmonker/selflift-Avatar": {
+        "license": "No license declared",
+        "commercial_status": "blocked_without_authorization",
+    },
+    "MieMieeeee/ComfyUI-Mie-Tela": {
+        "license": "MIT declared in pyproject.toml (missing LICENSE file)",
+        "commercial_status": "conditional",
+    },
+    "cloudflare/cloudflared": {
+        "license": "Apache-2.0 (verify release binary)",
+        "commercial_status": "conditional",
+    },
+}
+
+BANNED_XPI_DOMAIN_TOKENS: tuple[str, ...] = (
+    "alidns.com",
+    "runninghub.cn",
+    "dola.com",
+    "fb-muse-dad32d.workers.dev",
+)
+
 BANNED_PACKAGE_PREFIXES: tuple[str, ...] = (
     "pykeepass",
     "pyside6",
@@ -215,12 +372,59 @@ def _find_site_packages_dir(root: Path) -> Path | None:
     return None
 
 
+def _scan_xpi_external_refs(zf: zipfile.ZipFile, names: list[str]) -> list[dict[str, Any]]:
+    """Discover HuggingFace model repos and GitHub code repos referenced inside flow-ext.xpi."""
+    hf_url_re = re.compile(r"huggingface\.co/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)")
+    gh_url_re = re.compile(r"github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)")
+    hf_tuple_re = re.compile(
+        r"""["']([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)["']\s*,\s*(?:["'][^"']+\.(?:safetensors|ckpt|pt|pth|onnx|bin)["']|find\(\s*["']\1["'])"""
+    )
+
+    found: dict[tuple[str, str], set[str]] = {}
+    for name in sorted(names):
+        if not name.endswith((".js", ".json", ".html")):
+            continue
+        raw = zf.read(name).decode("utf-8", errors="ignore")
+        unescaped = raw.replace('\\"', '"').replace("\\'", "'")
+
+        for repo in hf_url_re.findall(unescaped) + hf_tuple_re.findall(unescaped):
+            repo_clean = repo.removesuffix(".git")
+            if repo_clean.startswith(("http", "www.")) or "/" not in repo_clean:
+                continue
+            found.setdefault(("huggingface", repo_clean), set()).add(name)
+
+        for repo in gh_url_re.findall(unescaped):
+            repo_clean = repo.removesuffix(".git")
+            if repo_clean.lower() in {"ffmpegwasm/ffmpeg.wasm"}:
+                continue
+            found.setdefault(("github", repo_clean), set()).add(name)
+
+    records: list[dict[str, Any]] = []
+    for (source_type, repo), files in sorted(found.items()):
+        meta = KNOWN_EXT_REPO_LICENSES.get(
+            repo,
+            {"license": "Unverified — inspect upstream repository", "commercial_status": "needs_review"},
+        )
+        records.append(
+            {
+                "source_type": source_type,
+                "repo": repo,
+                "referenced_in": sorted(files),
+                "license": meta["license"],
+                "commercial_status": meta["commercial_status"],
+            }
+        )
+    return records
+
+
 def _audit_xpi(xpi_path: Path) -> dict[str, Any]:
     if not xpi_path.is_file():
         return {"ok": False, "exists": False, "issues": [f"Missing extension archive: {xpi_path}"]}
 
     issues: list[str] = []
     wasm_files: list[str] = []
+    banned_domain_hits: list[dict[str, str]] = []
+    external_refs: list[dict[str, Any]] = []
     update_feed_cleared = False
     version = ""
     sha256 = _sha256_cached(xpi_path)
@@ -235,8 +439,15 @@ def _audit_xpi(xpi_path: Path) -> dict[str, Any]:
                 n_low = n.lower()
                 if n_low.endswith(".wasm") or "ffmpeg-core" in n_low:
                     wasm_files.append(n)
+                if n_low.endswith((".js", ".json", ".html", ".css", ".md", ".txt")):
+                    txt_low = zf.read(n).decode("utf-8", errors="ignore").lower()
+                    for tok in BANNED_XPI_DOMAIN_TOKENS:
+                        if tok in txt_low:
+                            banned_domain_hits.append({"file": n, "token": tok})
             if wasm_files:
                 issues.append(f"Banned WASM / ffmpeg-core files inside {xpi_path.name}: {wasm_files}")
+            if banned_domain_hits:
+                issues.append(f"Disallowed domain tokens inside {xpi_path.name}: {banned_domain_hits}")
             if "manifest.json" in names:
                 mf = json.loads(zf.read("manifest.json").decode("utf-8"))
                 version = str(mf.get("version") or "")
@@ -254,6 +465,7 @@ def _audit_xpi(xpi_path: Path) -> dict[str, Any]:
                     issues.append("Third-party update feed domain still present in src/mcp-bridge.js")
             else:
                 issues.append(f"Missing src/mcp-bridge.js inside {xpi_path.name}")
+            external_refs = _scan_xpi_external_refs(zf, names)
     except zipfile.BadZipFile as exc:
         issues.append(f"Invalid XPI archive {xpi_path.name}: {exc}")
 
@@ -264,6 +476,8 @@ def _audit_xpi(xpi_path: Path) -> dict[str, Any]:
         "sha256": sha256,
         "wasm_count": len(wasm_files),
         "update_feed_cleared": update_feed_cleared,
+        "banned_domain_hits": banned_domain_hits,
+        "external_references": external_refs,
         "issues": issues,
     }
 
@@ -276,14 +490,36 @@ def run_compliance_audit(root: Path = PATCHHUB_ROOT, write_sbom: bool = True) ->
     version_file = root / "VERSION"
     version = version_file.read_text(encoding="utf-8").strip() if version_file.is_file() else "1.0.0"
 
-    # 1. Verify required license & notice files exist and are non-empty
+    # 1. Verify required license & notice files exist, are non-empty, and contain full official license texts
     license_status: dict[str, bool] = {}
     for rel_lic in REQUIRED_LICENSE_FILES:
         lp = root / Path(rel_lic)
         valid = lp.is_file() and lp.stat().st_size > 64
+        if valid and rel_lic in FULL_LICENSE_TEXT_RULES:
+            min_bytes, required_markers = FULL_LICENSE_TEXT_RULES[rel_lic]
+            txt = lp.read_text(encoding="utf-8", errors="ignore")
+            if lp.stat().st_size < min_bytes or not all(m in txt for m in required_markers):
+                valid = False
+                issues.append(
+                    f"License file {rel_lic} must contain official full text (>= {min_bytes} bytes with required markers)"
+                )
         license_status[rel_lic] = valid
-        if not valid:
+        if not valid and not any(rel_lic in msg for msg in issues):
             issues.append(f"Missing or empty required license file: {rel_lic}")
+
+    # Verify .gitattributes protects XML model files from CRLF line-ending corruption on Windows
+    gitattributes_p = root / ".gitattributes"
+    if gitattributes_p.is_file():
+        ga_txt = gitattributes_p.read_text(encoding="utf-8", errors="ignore")
+        if not re.search(r"^\*\.xml\s+(?:-text|binary)\b", ga_txt, re.M):
+            issues.append(".gitattributes must include '*.xml -text' or '*.xml binary' to preserve Haar XML SHA-256")
+
+    # Verify browser docs do not falsely advertise unbundled GPL-3.0 Seed-VC v2
+    voice_doc_p = root / "browser" / "docs" / "VOICE_AND_FLOW_API_GUIDE.md"
+    if voice_doc_p.is_file():
+        v_txt = voice_doc_p.read_text(encoding="utf-8", errors="ignore")
+        if '"engine": "seed_vc"' in v_txt or "内置 Seed-VC v2" in v_txt:
+            issues.append("browser/docs/VOICE_AND_FLOW_API_GUIDE.md must not claim bundled Seed-VC v2")
 
     lic_dir = root / "licenses"
     if lic_dir.is_dir():
@@ -457,14 +693,16 @@ def run_compliance_audit(root: Path = PATCHHUB_ROOT, write_sbom: bool = True) ->
         issues.append(f"Leaked API keys or secret tokens detected: {secret_hits}")
 
     sbom_payload: dict[str, Any] = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "product": "CinePatchWorkbench",
         "version": version,
         "first_party_license": "MIT",
+        "first_party_scope": ["patch_hub/", "core/", "engine/", "web/", "scripts/", "tests/", "installer/"],
         "removed_banned_components": [
             "pykeepass (GPL-3.0)",
             "PySide6 / shiboken6 (LGPL-3.0)",
             "ffmpeg-core.wasm (GPL-2.0 in flow-ext.xpi)",
+            "dns.alidns.com / runninghub.cn / retired dola.com links in flow-ext.xpi",
             "CC-BY-NC-4.0 non-commercial AI weights",
         ],
         "ai_models": [
@@ -477,6 +715,22 @@ def run_compliance_audit(root: Path = PATCHHUB_ROOT, write_sbom: bool = True) ->
             }
             for rel_m, spec in EXPECTED_MODEL_SHA256.items()
         ],
+        "on_demand_ai_models": ON_DEMAND_AI_MODELS,
+        "gpu_runtimes": GPU_RUNTIMES,
+        "cloud_ai_services": CLOUD_AI_SERVICES,
+        "extension_external_references": xpi_report.get("external_references", []),
+        "commercial_readiness_notes": {
+            "local_core_models": "Apache-2.0 / MIT / BSD-3-Clause — permissive for commercial use",
+            "extension_and_colab_h3": (
+                "browser/ext/flow-ext.xpi is derived from external upstream tooling and includes Colab H3 "
+                "references (MiniMax H3 Community License excludes US/EU/UK/KR; slmonker/selflift-Avatar "
+                "and dseditor/minimax-h3-studio-assets lack open-source licenses). Resolve before commercial redistribution."
+            ),
+            "gpl_media_binaries": (
+                "Bundled FFmpeg 7.1 and PyAV av.libs include GPL-3.0 codecs (libx264/libx265). "
+                "Provide full GPL-3.0 text and corresponding source for open-source distribution, or switch to LGPL builds for closed-source distribution."
+            ),
+        },
         "bundled_runtimes": [
             {
                 "name": "Mozilla Firefox ESR",

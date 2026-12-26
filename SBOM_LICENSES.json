@@ -1,12 +1,22 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "product": "CinePatchWorkbench",
   "version": "1.0.0",
   "first_party_license": "MIT",
+  "first_party_scope": [
+    "patch_hub/",
+    "core/",
+    "engine/",
+    "web/",
+    "scripts/",
+    "tests/",
+    "installer/"
+  ],
   "removed_banned_components": [
     "pykeepass (GPL-3.0)",
     "PySide6 / shiboken6 (LGPL-3.0)",
     "ffmpeg-core.wasm (GPL-2.0 in flow-ext.xpi)",
+    "dns.alidns.com / runninghub.cn / retired dola.com links in flow-ext.xpi",
     "CC-BY-NC-4.0 non-commercial AI weights"
   ],
   "ai_models": [
@@ -39,6 +49,252 @@
       "verified": true
     }
   ],
+  "on_demand_ai_models": [
+    {
+      "model_id": "depth-anything/Depth-Anything-V2-Small-hf",
+      "purpose": "Optional on-demand monocular depth estimation (Small variant only)",
+      "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+      "sha256": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70",
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "bundled_by_default": false,
+      "source_module": "core/xiufu_modules/depth.py",
+      "notes": "Hard-locked to Small (Apache-2.0); CC-BY-NC-4.0 Base/Large/Giant variants are rejected in code."
+    }
+  ],
+  "gpu_runtimes": [
+    {
+      "name": "NVIDIA CUDA 13 & cuDNN 9 Runtime Libraries",
+      "delivery": "Bootstrapped on demand via official PyTorch wheels (scripts/ensure_torch_runtime.py)",
+      "license": "NVIDIA CUDA / cuDNN EULA",
+      "upstream_terms": "https://docs.nvidia.com/cuda/eula/index.html",
+      "notes": "Verify NVIDIA redistribution terms if shipping offline packages containing CUDA/cuDNN DLLs."
+    }
+  ],
+  "cloud_ai_services": [
+    {
+      "service": "Google Flow",
+      "models_referenced": [
+        "Omni 1.1 Flash",
+        "Omni 1.2 Flash",
+        "Veo 3.1 Lite"
+      ],
+      "commercial_terms": "User-authenticated external service; commercial rights & automation rules depend on Google ToS and subscription tier."
+    },
+    {
+      "service": "Google Nano Banana",
+      "models_referenced": [
+        "Nano Banana 2.1",
+        "Nano Banana Pro",
+        "Nano Banana 2 Lite"
+      ],
+      "commercial_terms": "User-authenticated external service; governed by provider ToS."
+    },
+    {
+      "service": "Google Gemini",
+      "models_referenced": [
+        "Gemini 3.x Flash (including TTS)"
+      ],
+      "commercial_terms": "User-authenticated external service; governed by Google AI / Cloud ToS."
+    },
+    {
+      "service": "Google Vids",
+      "models_referenced": [
+        "Google Vids Omni"
+      ],
+      "commercial_terms": "User-authenticated external service; governed by Google Workspace ToS."
+    },
+    {
+      "service": "Dreamina (CapCut International)",
+      "models_referenced": [
+        "Seedance 2.0 / 2.5"
+      ],
+      "endpoint_scope": "dreamina.capcut.com (international)",
+      "commercial_terms": "User-authenticated external service; governed by CapCut/Dreamina international ToS."
+    },
+    {
+      "service": "ElevenLabs",
+      "models_referenced": [
+        "eleven_v3",
+        "eleven_multilingual_sts_v2"
+      ],
+      "commercial_terms": "User-authenticated external service; paid tier required for commercial output rights."
+    },
+    {
+      "service": "Higgsfield",
+      "models_referenced": [
+        "Cinema Studio",
+        "Seedance 2.0",
+        "Kling 2.6/3.0",
+        "Wan 2.5",
+        "Veo 3.1"
+      ],
+      "commercial_terms": "User-authenticated external service; governed by Higgsfield ToS."
+    },
+    {
+      "service": "RunningHub (International)",
+      "models_referenced": [
+        "MiniMax H3-RH Enhanced",
+        "ComfyUI workflows"
+      ],
+      "endpoint_scope": "runninghub.ai (international)",
+      "commercial_terms": "User-authenticated external service; governed by RunningHub and underlying model licenses."
+    },
+    {
+      "service": "Muse AI",
+      "models_referenced": [
+        "Muse cloud workflows"
+      ],
+      "commercial_terms": "User-authenticated external service; governed by Muse AI ToS."
+    },
+    {
+      "service": "ChatGPT (OpenAI)",
+      "models_referenced": [
+        "ChatGPT image/chat workflows"
+      ],
+      "commercial_terms": "User-authenticated external service; governed by OpenAI ToS."
+    }
+  ],
+  "extension_external_references": [
+    {
+      "source_type": "github",
+      "repo": "Kosinkadink/ComfyUI-VideoHelperSuite",
+      "referenced_in": [
+        "src/colab-workflow-l4.js",
+        "src/colab-workflow.js"
+      ],
+      "license": "GPL-3.0",
+      "commercial_status": "conditional_runtime_download"
+    },
+    {
+      "source_type": "github",
+      "repo": "MieMieeeee/ComfyUI-Mie-Tela",
+      "referenced_in": [
+        "src/colab-workflow-l4.js"
+      ],
+      "license": "MIT declared in pyproject.toml (missing LICENSE file)",
+      "commercial_status": "conditional"
+    },
+    {
+      "source_type": "github",
+      "repo": "cloudflare/cloudflared",
+      "referenced_in": [
+        "src/colab-workflow-l4.js",
+        "src/colab-workflow.js"
+      ],
+      "license": "Apache-2.0 (verify release binary)",
+      "commercial_status": "conditional"
+    },
+    {
+      "source_type": "github",
+      "repo": "comfyanonymous/ComfyUI",
+      "referenced_in": [
+        "src/colab-workflow-l4.js",
+        "src/colab-workflow.js"
+      ],
+      "license": "GPL-3.0",
+      "commercial_status": "conditional_runtime_download"
+    },
+    {
+      "source_type": "github",
+      "repo": "jjkramhoeft/ComfyUI-Jjk-Nodes",
+      "referenced_in": [
+        "src/colab-workflow.js"
+      ],
+      "license": "MIT",
+      "commercial_status": "allowed"
+    },
+    {
+      "source_type": "github",
+      "repo": "kijai/ComfyUI-KJNodes",
+      "referenced_in": [
+        "src/colab-workflow.js"
+      ],
+      "license": "GPL-3.0",
+      "commercial_status": "conditional_runtime_download"
+    },
+    {
+      "source_type": "github",
+      "repo": "slmonker/selflift-Avatar",
+      "referenced_in": [
+        "src/colab-workflow.js"
+      ],
+      "license": "No license declared",
+      "commercial_status": "blocked_without_authorization"
+    },
+    {
+      "source_type": "github",
+      "repo": "yichengup/ComfyUI-YCNodes-MiniMax-H3",
+      "referenced_in": [
+        "src/colab-workflow.js"
+      ],
+      "license": "MIT",
+      "commercial_status": "allowed"
+    },
+    {
+      "source_type": "huggingface",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "referenced_in": [
+        "src/colab-workflow-l4.js",
+        "src/colab-workflow.js"
+      ],
+      "license": "MiniMax H3 Community License (excludes US/EU/UK/KR)",
+      "commercial_status": "blocked_without_authorization"
+    },
+    {
+      "source_type": "huggingface",
+      "repo": "Comfy-Org/RelayVSR",
+      "referenced_in": [
+        "src/colab-workflow-l4.js"
+      ],
+      "license": "Apache-2.0",
+      "commercial_status": "allowed"
+    },
+    {
+      "source_type": "huggingface",
+      "repo": "ZhengmingYu/DMAD",
+      "referenced_in": [
+        "src/colab-workflow-l4.js",
+        "src/colab-workflow.js"
+      ],
+      "license": "MiniMax H3 Community License (minimax_h3 LoRA)",
+      "commercial_status": "blocked_without_authorization"
+    },
+    {
+      "source_type": "huggingface",
+      "repo": "dseditor/minimax-h3-studio-assets",
+      "referenced_in": [
+        "src/colab-workflow-l4.js",
+        "src/colab-workflow.js"
+      ],
+      "license": "Undeclared (attributed to upstream authors)",
+      "commercial_status": "blocked_without_authorization"
+    },
+    {
+      "source_type": "huggingface",
+      "repo": "sfumato-ai/MiniMax-H3-INT4",
+      "referenced_in": [
+        "src/colab-workflow-l4.js"
+      ],
+      "license": "Apache-2.0 (component) / subject to MiniMax H3 terms when paired with H3",
+      "commercial_status": "conditional"
+    },
+    {
+      "source_type": "huggingface",
+      "repo": "smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models",
+      "referenced_in": [
+        "src/colab-workflow-l4.js",
+        "src/colab-workflow.js"
+      ],
+      "license": "MiniMax H3 Community License (inherited; excludes US/EU/UK/KR)",
+      "commercial_status": "blocked_without_authorization"
+    }
+  ],
+  "commercial_readiness_notes": {
+    "local_core_models": "Apache-2.0 / MIT / BSD-3-Clause — permissive for commercial use",
+    "extension_and_colab_h3": "browser/ext/flow-ext.xpi is derived from external upstream tooling and includes Colab H3 references (MiniMax H3 Community License excludes US/EU/UK/KR; slmonker/selflift-Avatar and dseditor/minimax-h3-studio-assets lack open-source licenses). Resolve before commercial redistribution.",
+    "gpl_media_binaries": "Bundled FFmpeg 7.1 and PyAV av.libs include GPL-3.0 codecs (libx264/libx265). Provide full GPL-3.0 text and corresponding source for open-source distribution, or switch to LGPL builds for closed-source distribution."
+  },
   "bundled_runtimes": [
     {
       "name": "Mozilla Firefox ESR",

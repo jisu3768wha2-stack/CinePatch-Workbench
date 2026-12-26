@@ -10,3 +10,5 @@
 *.png binary
 *.xpi binary
 *.onnx binary
+*.safetensors binary
+*.xml -text

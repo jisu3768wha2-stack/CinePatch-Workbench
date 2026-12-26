@@ -51,12 +51,12 @@ Google Flow 的**视频**与**生图**共用同一套 Google 账号池，但在 
 
 ---
 
-## 二、语音模块 MCP 接口（ElevenLabs Key 池 + 内置 Seed-VC v2）
+## 二、语音模块 MCP 接口（ElevenLabs Key 池）
 
-语音模块通过以下 4 个 MCP 工具对外暴露（纯接口透传，音色与推理参数均由调用方自由决定）：
+语音模块通过以下 4 个 MCP 工具对外暴露（仅支持 ElevenLabs 云端接口，本软件**未内置** Seed-VC v2 或任何本地语音克隆权重）：
 
 ### 1. 查询状态与可用音色
-- `bam_list_voices()`：返回 ElevenLabs 账号池剩余字符额度、常用音色列表，以及内置 `seed_vc` 模块是否就绪（`ready` / `gpuAvailable`）。
+- `bam_list_voices()`：返回 ElevenLabs 账号池剩余字符额度与常用音色列表。
 - `bam_list_accounts({ "platform": "elevenlabs" })`：查看 ElevenLabs Key 池逐条状态与剩余字符（返回内容自动脱敏，不暴露明文 Key）。
 
 ### 2. 管理 ElevenLabs 账号池
@@ -97,20 +97,4 @@ Google Flow 的**视频**与**生图**共用同一套 Google 账号池，但在 
   }
   ```
   > 支持单文件 `inputPath` 或多段 `segments: [...]`（多段可设 `concat: true/false`）；`voice` 可填常用名或任意 `voice_id`；`apply_eq` 可设 `false` 关闭后置滤波，或用 `eq_filter` 自定义滤波链。
-
-- **Seed-VC v2 引擎（`engine: "seed_vc"`）**：直接调用软件内置集成的 Seed-VC v2 模块
-  ```json
-  {
-    "engine": "seed_vc",
-    "segments": ["D:/video/seg1.mp4", "D:/video/seg2.mp4"],
-    "referencePath": "D:/video/ref_voice.wav",
-    "diffusion_steps": 25,
-    "intelligibility_cfg_rate": 0.7,
-    "similarity_cfg_rate": 0.7,
-    "convert_style": false,
-    "keepFirstUntouched": false,
-    "concat": true,
-    "outputPath": "D:/video/merged_out.mp4"
-  }
-  ```
-  > 省略 `referencePath` 时默认以 `segments[0]` 作为参考音色，可通过 `keepFirstUntouched: true/false` 自由控制第 1 段是否参与转换。
+  > 说明：本仓库不内置也不分发 Seed-VC v2（GPL-3.0）模块，MCP 语音转换接口仅受理 `engine: "elevenlabs"`。

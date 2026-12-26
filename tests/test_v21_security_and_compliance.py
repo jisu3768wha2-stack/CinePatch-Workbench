@@ -386,6 +386,8 @@ def test_compliance_auditor_passes_repo_and_detects_violations(tmp_path: Path) -
     assert report["package_count"] >= 50
     assert report["xpi_verified"]["ok"] is True
     assert report["xpi_verified"]["wasm_count"] == 0
+    assert report["xpi_verified"]["banned_domain_hits"] == []
+    assert len(report["xpi_verified"]["external_references"]) >= 10
     assert report["web_system_fonts_only"] is True
     sbom_file = PATCHHUB_ROOT / "SBOM_LICENSES.json"
     assert sbom_file.is_file()
@@ -394,6 +396,16 @@ def test_compliance_auditor_passes_repo_and_detects_violations(tmp_path: Path) -
     assert "pykeepass" not in pkg_names
     assert "pyside6" not in pkg_names
     assert "shiboken6" not in pkg_names
+    assert any(m["model_id"] == "depth-anything/Depth-Anything-V2-Small-hf" for m in sbom["on_demand_ai_models"])
+    assert len(sbom["gpu_runtimes"]) >= 1
+    assert len(sbom["cloud_ai_services"]) >= 8
+    ext_repos = {r["repo"] for r in sbom["extension_external_references"]}
+    assert "Comfy-Org/MiniMax-H3" in ext_repos
+    assert "comfyanonymous/ComfyUI" in ext_repos
+    assert "slmonker/selflift-Avatar" in ext_repos
+    assert (PATCHHUB_ROOT / "licenses" / "GPL-3.0.txt").stat().st_size >= 30000
+    assert (PATCHHUB_ROOT / "licenses" / "MPL-2.0.txt").stat().st_size >= 15000
+    assert "*.xml -text" in (PATCHHUB_ROOT / ".gitattributes").read_text(encoding="utf-8")
 
     # Negative audit test on a synthetic violated workspace
     bad_root = tmp_path / "bad_repo"
