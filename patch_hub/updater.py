@@ -264,6 +264,9 @@ def _select_platform_asset(
                 score = 90
 
         if score >= 0:
+            raw_digest = str(a.get("sha256") or a.get("digest") or "").strip().lower()
+            if raw_digest.startswith("sha256:"):
+                raw_digest = raw_digest[len("sha256:") :].strip()
             candidates.append(
                 (
                     score,
@@ -271,7 +274,7 @@ def _select_platform_asset(
                         "name": name,
                         "url": dl,
                         "size": int(a.get("size") or 0),
-                        "sha256": str(a.get("sha256") or "").strip().lower(),
+                        "sha256": raw_digest if SHA256_HEX_RE.match(raw_digest) else "",
                     },
                 )
             )
