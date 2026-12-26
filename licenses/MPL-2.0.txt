@@ -1,0 +1,68 @@
+Mozilla Public License Version 2.0 (MPL-2.0) — Statutory Notice & Terms
+=======================================================================
+
+Canonical License Text URL: https://www.mozilla.org/MPL/2.0/
+Plain-Text Official Copy:   https://www.mozilla.org/media/MPL/2.0/index.f75d2927d3c1.txt
+
+-----------------------------------------------------------------------
+1. Exhibit A — Statutory Source Code Form License Notice (MPL-2.0)
+-----------------------------------------------------------------------
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+-----------------------------------------------------------------------
+2. Covered Components in PatchHub v2.1.0
+-----------------------------------------------------------------------
+1. Unmodified Mozilla Firefox ESR 153.8.0 (Windows x64 portable runtime in
+   `browser/firefox/`; macOS Apple Silicon official ESR bundle installed via
+   official Mozilla DMG):
+   - Official Upstream Source Repository:
+     https://hg.mozilla.org/releases/mozilla-esr153
+   - Exact Source Revision (SourceStamp):
+     44242c0bf7eef0918a458568730d8e36022e0743
+   - Build ID: 20261117185949
+   - Binary Integrity: Official Mozilla code signatures (`firefox.exe.sig`,
+     `xul.dll.sig`, `plugin-container.exe.sig`) are preserved unmodified.
+     Enterprise configuration uses ONLY standard external policy files
+     (`distribution/policies.json`, `mozilla.cfg`, `defaults/pref/*.js`).
+
+2. Python Runtime Packages Licensed Under MPL-2.0:
+   - `certifi` (CA root certificate bundle derived from Mozilla NSS):
+     https://github.com/certifi/python-certifi
+   - `tqdm` (dual/multi-licensed MPL-2.0 AND MIT):
+     https://github.com/tqdm/tqdm
+
+-----------------------------------------------------------------------
+3. Key Statutory Terms & Permissions Under MPL-2.0 (Sections 1–10)
+-----------------------------------------------------------------------
+- Section 1 (Definitions): Defines Covered Software, Executable Form,
+  Source Code Form, Larger Work, Modifications, and Contributor rights.
+- Section 2 (License Grants & Limitations): Grants a world-wide,
+  royalty-free, non-exclusive copyright and patent license to use,
+  reproduce, display, perform, modify, and distribute Covered Software,
+  expressly clarified in Section 2.3 not to grant any trademark rights.
+- Section 3.1 (Distribution of Source Form): Any Covered Software distributed
+  in Source Code Form must remain under MPL-2.0 and include this notice or
+  a link to https://mozilla.org/MPL/2.0/.
+- Section 3.2 (Distribution of Executable Form): Covered Software may be
+  distributed in Executable Form provided recipients are informed how to
+  obtain the corresponding Source Code Form (provided above via Mozilla's
+  official Mercurial release repository at no charge).
+- Section 3.3 (Distribution of a Larger Work): Permitees may create and
+  distribute a Larger Work combining MPL-2.0 Covered Software with code
+  governed by other licenses (such as PatchHub's MIT first-party code),
+  provided MPL-2.0 requirements are fulfilled for the Covered Software.
+- Sections 6 & 7 (Disclaimer of Warranty & Limitation of Liability):
+  Covered Software is provided under MPL-2.0 on an "AS IS" basis, without
+  warranty of any kind and with full limitation of liability.
+
+-----------------------------------------------------------------------
+4. Mozilla Trademark Non-Affiliation & Unmodified Binary Notice
+-----------------------------------------------------------------------
+PatchHub is an independent open-source software project and is NOT
+affiliated with, sponsored by, authorized by, or endorsed by the Mozilla
+Foundation or Mozilla Corporation. "Mozilla" and "Firefox" are registered
+trademarks of the Mozilla Foundation. Unmodified Firefox ESR binaries are
+distributed strictly in compliance with MPL-2.0 Section 3.2 and Mozilla's
+unmodified binary distribution policy.

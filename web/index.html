@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>影视补丁工作台 v1.0</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-icon" src="/static/icon.png" alt="影视补丁工作台" width="32" height="32" />
+      <div>
+        <h1>影视补丁工作台 <span class="ver-badge">v1.0.0</span></h1>
+        <p class="subtitle">YuNet 五官追踪 × Beat-Lock × 10-bit ≥4K 无痕合成</p>
+      </div>
+    </div>
+    <div class="status-pills" id="statusBar">
+      <span class="pill" id="pillOs">OS/设备: 检测中...</span>
+      <span class="pill" id="pillSam">SAM 2.1: 检测中...</span>
+      <span class="pill" id="pillYunet">YuNet: 检测中...</span>
+      <span class="pill" id="pillHuohu">火狐直连: 检测中...</span>
+      <span class="pill" id="pillCredits">Flow 积分: 检测中...</span>
+      <span class="pill" id="pillCloud">云端/Drive: 检测中...</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-secondary" id="btnOpenUpdate">🔄 检查更新</button>
+      <button type="button" class="btn btn-secondary" id="btnOpenBrowser">打开账号浏览器</button>
+      <button type="button" class="btn btn-secondary" id="btnOpenCloud">☁️ 云端与账号</button>
+      <button type="button" class="btn btn-secondary" id="btnRefreshDoctor">刷新自检</button>
+      <button type="button" class="btn btn-primary" id="btnOpenKdbx">KDBX 账号核验</button>
+    </div>
+  </header>
+
+  <!-- Hero Unified Workflow Banner -->
+  <section class="hero-card" aria-label="v1.0 一键智能精修主流程">
+    <div class="hero-steps">
+      <div class="hero-step" id="stepDiagnose">
+        <span class="step-num">1</span>
+        <div>
+          <strong>一键智能诊片</strong>
+          <small>自动探测帧率、人脸数、鼓点瞬态与风险特征</small>
+        </div>
+      </div>
+      <span class="step-arrow">→</span>
+      <div class="hero-step" id="stepPlan">
+        <span class="step-num">2</span>
+        <div>
+          <strong>自动匹配最高成功率方案</strong>
+          <small>三级防拒审递增策略 · 默认单抽 copies=1 省额度</small>
+        </div>
+      </div>
+      <span class="step-arrow">→</span>
+      <div class="hero-step" id="stepRender">
+        <span class="step-num">3</span>
+        <div>
+          <strong>10-bit 4K/原尺寸无痕合成</strong>
+          <small>Main10 单成品就近落盘 · 音画完整同步无截断</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-tags" id="diagTagBar">
+      <span class="diag-tag" id="tagFps">帧率: 待诊片</span>
+      <span class="diag-tag" id="tagFaces">对齐: 待诊片</span>
+      <span class="diag-tag" id="tagBeat">鼓点 Beat-Lock: 待诊片</span>
+      <span class="diag-tag" id="tagTier">策略梯队: Tier 1→3 就绪</span>
+      <span class="diag-tag" id="tagHuohu">火狐直连: 检测中</span>
+      <span class="diag-tag" id="tagOutRes">输出: ≥4K / 10-bit Main10</span>
+    </div>
+
+    <div id="diagnosisCard" class="diag-result hidden">
+      <div class="diag-result-head">
+        <div>
+          <strong id="diagSummaryTitle">智能诊片结果</strong>
+          <span class="muted" id="diagSummaryMeta"></span>
+        </div>
+        <div class="roi-actions">
+          <button type="button" class="btn btn-xs btn-ok" id="btnApplyDiagnosis">✨ 应用推荐方案</button>
+          <button type="button" class="btn btn-xs btn-secondary" id="btnHideDiagnosis">收起</button>
+        </div>
+      </div>
+      <div id="diagRiskRow" class="risk-row hidden"></div>
+      <div id="diagLadder" class="tier-ladder"></div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <!-- Left Column: Streamlined Smart Patch Form & Interactive ROI Canvas -->
+    <section class="panel panel-create">
+      <div class="panel-header">
+        <h2>智能精修任务台</h2>
+        <span class="hint">先选母版 → 智能诊片 → 一键出片</span>
+      </div>
+
+      <div class="preset-bar">
+        <button type="button" class="btn btn-xs btn-secondary" id="presetCleanBlur">🎯 首尾清晰光学模糊 (Tier 1 推荐)</button>
+        <button type="button" class="btn btn-xs btn-secondary" id="presetMv4k">✨ MV高清修脸 (4K极速)</button>
+        <button type="button" class="btn btn-xs btn-secondary" id="presetGreen">🟢 绿/黑框局部重绘 (Tier 3)</button>
+        <button type="button" class="btn btn-xs btn-secondary" id="presetEffect">⬛ 纯本地打码/特效</button>
+      </div>
+
+      <form id="createJobForm" class="form-grid">
+        <div class="field full">
+          <label for="masterPath">母版视频路径 (master_path)</label>
+          <div class="input-row">
+            <input id="masterPath" type="text" required placeholder="输入本地 .mp4/.mkv/.mov 路径或点击浏览" />
+            <button type="button" class="btn btn-secondary" id="btnPickMaster">浏览…</button>
+            <button type="button" class="btn btn-secondary" id="btnProbeFrame">载入首帧</button>
+            <button type="button" class="btn btn-primary" id="btnDiagnose">🔍 智能诊片</button>
+          </div>
+          <small id="probeInfo" class="muted">支持拖选局部 ROI；点击「智能诊片」自动检测 YuNet 人脸与鼓点瞬态</small>
+        </div>
+
+        <div class="field">
+          <label for="shotLabel">镜号/内容标签 (ZB_日期_标签_V01.mp4)</label>
+          <input id="shotLabel" type="text" placeholder="如：16镜_改鼓手（留空自动取母版名）" />
+        </div>
+
+        <div class="field">
+          <label for="targetPlatform">生成平台</label>
+          <select id="targetPlatform">
+            <option value="flow">Google Flow (视频 · 默认)</option>
+            <option value="nanobanana">Nano Banana (Flow 生图)</option>
+            <option value="dreamina">即梦 Seedance</option>
+            <option value="colab">Colab (H3 G4/L4)</option>
+            <option value="runninghub">RunningHub (H3 积分)</option>
+            <option value="muses">Muses (网页视频池)</option>
+            <option value="gpt">ChatGPT (生图)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="referenceImagePath">高清参考图 (可选 · @图片1)</label>
+          <div class="input-row">
+            <input id="referenceImagePath" type="text" placeholder="可选：自动锁五官质感" />
+            <button type="button" class="btn btn-secondary btn-xs" id="btnPickRef">浏览…</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="audioSourcePath">外挂终混音频 (可选 · Beat-Lock)</label>
+          <input id="audioSourcePath" type="text" placeholder="留空沿用母版原音；可填 .mp4/.wav/.mp3" />
+        </div>
+
+        <div class="field">
+          <label for="targetRes">输出分辨率 (最低 4K 规则)</label>
+          <select id="targetRes">
+            <option value="4k" selected>4K (3840×2160 · 超4K自动保原生)</option>
+            <option value="native">native (原片分辨率)</option>
+            <option value="8k">8K (7680×4320 极清)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="codecMode">交付编码 (单成品 10-bit)</label>
+          <select id="codecMode">
+            <option value="main10-hq" selected>main10-hq (10-bit Main10 QP11 · 推荐)</option>
+            <option value="lossless">lossless (按需附加 FFV1 无损 MKV)</option>
+          </select>
+        </div>
+
+        <div class="field full checkbox-row">
+          <label><input id="colocateOutput" type="checkbox" checked /> 原素材旁规范输出 (成片在根 · 补丁进 <code>补丁/</code>)</label>
+          <label><input id="autoInterpolatePatches" type="checkbox" checked /> 合成前自动检测少帧/漏帧/冻帧并 DIS 光流补帧</label>
+          <label><input id="fps24Decimate" type="checkbox" /> 30→24fps 保时长抽帧适配</label>
+          <label><input id="keepAgent" type="checkbox" /> 保留 Flow Creative Agent (多人推荐)</label>
+        </div>
+        <div class="field full archive-hint">
+          归档规则：<strong>成片</strong> → <code>&lt;素材目录&gt;/ZB_日期_镜号_V01.mp4</code> &nbsp;|&nbsp; <strong>补丁（含补帧修复版）</strong> → <code>&lt;素材目录&gt;/补丁/ZB_日期_镜号_补丁01_V01.mp4</code>
+        </div>
+
+        <!-- Interactive ROI Canvas -->
+        <div class="field full roi-box">
+          <div class="roi-header">
+            <span>交互式 ROI 画布（拖拽框选局部区域；诊片后自动叠加 YuNet 人脸框）</span>
+            <div class="roi-actions">
+              <span id="roiReadout" class="muted">ROI: 自动/全帧</span>
+              <button type="button" class="btn btn-xs btn-secondary" id="btnClearRoi">清除框选</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="roiCanvas" width="640" height="360"></canvas>
+          </div>
+        </div>
+
+        <div class="field full">
+          <div class="roi-header">
+            <label for="promptText">精修提示词（自动附带清晰度增强与原音频锁定）</label>
+            <div class="roi-actions">
+              <select id="smileLevel" style="width:auto;padding:3px 6px;font-size:12px;">
+                <option value="0">不微笑 (0分)</option>
+                <option value="1">1分微笑</option>
+                <option value="2" selected>2分微笑 (推荐)</option>
+                <option value="3">3分微笑</option>
+              </select>
+              <button type="button" class="btn btn-xs btn-secondary" id="btnApplySmilePrompt">套用规范提示词</button>
+            </div>
+          </div>
+          <textarea id="promptText" rows="3" placeholder="例如：让画面变清晰，平滑修复中间遮罩区域动作，保持原视频原音频不变">让画面变清晰，恢复自然清晰的五官与肤质纹理，消除模糊虚焦；保持原视频原音频、节奏与口型同步不变。</textarea>
+        </div>
+
+        <!-- Collapsible Advanced Engine Panel -->
+        <details class="field full advanced-panel" id="advancedParams">
+          <summary>⚙️ 高级底层参数（补丁模式 / SAM 2.1 / 接缝调色 / 深度遮罩 / 绿黑框坐标）</summary>
+          <div class="advanced-grid">
+            <div class="field">
+              <label for="patchMode">备料/补丁模式 (patch_mode)</label>
+              <select id="patchMode">
+                <option value="clean_lead_blur" selected>clean_lead_blur (首尾清晰+光学模糊·推荐)</option>
+                <option value="green_face">green_face (自动人脸涂绿)</option>
+                <option value="green_box">green_box (纯绿框 #00FF00 局部重绘)</option>
+                <option value="black_box">black_box (纯黑框 #000000 局部重绘)</option>
+                <option value="custom_box">custom_box (自定义色块)</option>
+                <option value="head_blur_depth">head_blur_depth (人头模糊 + 深度)</option>
+                <option value="smart_seg">smart_seg (平台智能分段)</option>
+                <option value="mv_reface">mv_reface (MV 高清人脸精修)</option>
+                <option value="effect_only">effect_only (纯本地效果无 AI)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="composeEngine">统一合成调度策略 (compose_engine)</label>
+              <select id="composeEngine">
+                <option value="auto" selected>auto (单引擎智能调度·推荐)</option>
+                <option value="flowpatch_v9">flowpatch_v9 (深核心去白边/无损校验)</option>
+                <option value="xiufu">xiufu (多段重叠几何/调色/接缝求解)</option>
+                <option value="effect_only">effect_only (纯本地效果)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="samModel">SAM 2.1 前景保护模型</label>
+              <select id="samModel">
+                <option value="tiny" selected>tiny (默认高速)</option>
+                <option value="base-plus">base-plus (高精度)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="faceMode">精细人脸模式 (face_mode)</label>
+              <select id="faceMode">
+                <option value="auto" selected>auto (YuNet 自动)</option>
+                <option value="jaw">jaw (下颌线)</option>
+                <option value="mouth">mouth (嘴部)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="boxColor">自定义 RGB (custom_box)</label>
+              <input id="boxColor" type="text" placeholder="0,255,0" />
+            </div>
+
+            <div class="field">
+              <label for="blurSigma">光学模糊强度 (blur_sigma)</label>
+              <input id="blurSigma" type="number" step="0.5" min="0" value="7.0" />
+            </div>
+
+            <div class="field">
+              <label for="effectType">纯效果模式 (effect_only 可选)</label>
+              <select id="effectType">
+                <option value="">-- 非纯效果模式 --</option>
+                <option value="alpha_defringe_overlay">① 透明通道/绿幕抠像去白边叠加</option>
+                <option value="mask_replace_blend">② 局部遮罩替换与羽化/调色</option>
+                <option value="blur_or_box_mask">③ 局部模糊/黑框/绿框/遮挡打码</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="patchSubdirName">补丁归档子目录 (patch_subdir_name)</label>
+              <input id="patchSubdirName" type="text" value="补丁" placeholder="补丁" />
+            </div>
+
+            <div class="field">
+              <label for="deliveryMode">交付模式 (delivery_mode)</label>
+              <select id="deliveryMode">
+                <option value="both" selected>both (本机 + 云端/Drive)</option>
+                <option value="local">local (仅本机)</option>
+                <option value="cloud">cloud (仅云端/Drive)</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="donorPath">前景/供体素材路径 (纯效果模式 ①② 可选)</label>
+              <div class="input-row">
+                <input id="donorPath" type="text" placeholder="前景/供体视频或图片路径" />
+                <button type="button" class="btn btn-secondary btn-xs" id="btnPickDonor">浏览…</button>
+              </div>
+            </div>
+
+            <div class="field full checkbox-row">
+              <label><input id="enableDepth" type="checkbox" /> 启用 Depth-Anything-V2-Small 深度遮罩</label>
+              <label><input id="confirmGenerate" type="checkbox" checked /> 提交扣费生成前人工确认</label>
+              <label><input id="confirmMaster" type="checkbox" checked /> 导出终版成片前预览确认</label>
+            </div>
+          </div>
+        </details>
+
+        <div class="field full btn-row-2">
+          <button type="submit" class="btn btn-secondary btn-block" id="btnCreateAndPrepare">
+            创建并备料 (Prepare)
+          </button>
+          <button type="button" class="btn btn-primary btn-block" id="btnCreateAndRunAll">
+            🚀 一键全自动出片
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right Column: Queue & Job Detail -->
+    <section class="panel panel-jobs">
+      <div class="panel-header">
+        <h2>任务队列与精修详情</h2>
+        <button type="button" class="btn btn-xs btn-secondary" id="btnRefreshJobs">刷新列表</button>
+      </div>
+
+      <div class="jobs-split">
+        <div class="job-list" id="jobList">
+          <div class="empty-state">暂无任务</div>
+        </div>
+
+        <div class="job-detail" id="jobDetail">
+          <div class="empty-state">请选择左侧或列表中的任务查看详情</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- KDBX In-Memory Inspector Modal -->
+  <div class="modal-backdrop hidden" id="kdbxModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>KDBX 账号保险库核验（纯内存只读脱敏，绝不落盘）</h3>
+        <button type="button" class="btn btn-xs btn-secondary" id="btnCloseKdbx">关闭</button>
+      </div>
+      <form id="kdbxForm" class="form-grid">
+        <div class="field full">
+          <label for="kdbxPath">KDBX 文件路径（留空默认上级目录 测试账号.kdbx）</label>
+          <div class="input-row">
+            <input id="kdbxPath" type="text" placeholder="留空自动定位 ../测试账号.kdbx" />
+            <button type="button" class="btn btn-secondary btn-xs" id="btnPickKdbx">浏览…</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="kdbxPassword">主密码（仅本次请求内存使用）</label>
+          <input id="kdbxPassword" type="password" required autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="kdbxPlatform">对账平台（可选）</label>
+          <select id="kdbxPlatform">
+            <option value="flow">flow</option>
+            <option value="nanobanana">nanobanana</option>
+            <option value="">仅查看脱敏列表</option>
+          </select>
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn btn-primary">内存解密并核验</button>
+        </div>
+      </form>
+      <div id="kdbxResult" class="kdbx-result"></div>
+    </div>
+  </div>
+
+  <!-- Cloud & Accounts Center Modal -->
+  <div class="modal-backdrop hidden" id="cloudModal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3>☁️ 云端与账号中心（直连快车道 &amp; 三层云协同）</h3>
+        <div class="roi-actions">
+          <button type="button" class="btn btn-xs btn-secondary" id="btnRefreshCloud">刷新状态</button>
+          <button type="button" class="btn btn-xs btn-secondary" id="btnCloseCloud">关闭</button>
+        </div>
+      </div>
+      <div id="cloudAccountsBox" class="cloud-section">
+        <div class="muted">正在读取账号与积分...</div>
+      </div>
+      <div id="cloudStatusBox" class="cloud-section">
+        <div class="muted">正在读取 Google Drive 与 Cloudflare 状态...</div>
+      </div>
+      <div class="cloud-section cloud-guide">
+        <h4>影视补丁工作台 v1.0 极速连接与云端说明：</h4>
+        <ol>
+          <li><strong>本机 HTTP 直连快车道</strong>：内置瘦身版火狐多账号扩展 <code>v2.1.0</code>（含 Higgsfield 多模型视频控制台与远程 MCP 密钥重置，已移除 32 MB WASM FFmpeg）启动后，工作台自动走 <code>127.0.0.1:19774</code> 长连接直连，响应延迟 <code>&lt;5ms</code>。</li>
+          <li><strong>Google Drive 自动同步备份</strong>：在火狐侧栏「控制台 → 云服务」配置后，把 <code>delivery_mode</code> 设为 <code>both</code> 或 <code>cloud</code> 即可自动上传回传链接。</li>
+          <li><strong>Cloudflare 私人云网关（Worker + R2）</strong>：一键授权部署私有 HTTPS 网关与远程 MCP 通道，便于手机或外部 AI 跨设备派单与高速直链取片。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Remote Update Modal (User-Controlled Check / Download / SHA-256 Verified Upgrade) -->
+  <div class="modal-backdrop hidden" id="updateModal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3>🔄 软件版本检测与远端更新</h3>
+        <div class="roi-actions">
+          <button type="button" class="btn btn-xs btn-secondary" id="btnCheckUpdateNow">立即检查</button>
+          <button type="button" class="btn btn-xs btn-secondary" id="btnCloseUpdate">关闭</button>
+        </div>
+      </div>
+
+      <div id="updateSummaryBox" class="cloud-section">
+        <div class="muted">正在检测最新版本...</div>
+      </div>
+
+      <div id="updateProgressBox" class="cloud-section hidden">
+        <div class="roi-header">
+          <strong id="updateProgressTitle">准备下载...</strong>
+          <span id="updateProgressMeta" class="muted">0%</span>
+        </div>
+        <div class="update-progress-track">
+          <div class="update-progress-bar" id="updateProgressBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="modal-actions" id="updateActionBar">
+        <button type="button" class="btn btn-secondary hidden" id="btnSkipUpdate">忽略此版本</button>
+        <a class="btn btn-secondary hidden" id="btnOpenReleasePage" href="#" target="_blank" rel="noopener noreferrer">前往发布页</a>
+        <button type="button" class="btn btn-primary hidden" id="btnDownloadUpdate">⬇ 下载更新（SHA-256 校验）</button>
+        <button type="button" class="btn btn-ok hidden" id="btnApplyUpdate">✅ 立即无损安装更新</button>
+      </div>
+
+      <details class="advanced-panel" id="updateConfigPanel">
+        <summary>⚙️ 远端更新源设置（GitHub Releases / 自定义 HTTPS 清单）</summary>
+        <form id="updateConfigForm" class="form-grid" style="margin-top:8px;">
+          <div class="field">
+            <label for="updateRepoInput">GitHub 仓库 (owner/repo)</label>
+            <input id="updateRepoInput" type="text" placeholder="例如：yourname/cinepatch-workbench" />
+          </div>
+          <div class="field">
+            <label for="updateManifestInput">自定义 HTTPS 更新清单 (可选，覆盖 GitHub)</label>
+            <input id="updateManifestInput" type="text" placeholder="例如：https://cdn.example.com/latest.json" />
+          </div>
+          <div class="field full checkbox-row">
+            <label><input id="updateAutoCheck" type="checkbox" checked /> 启动工作台时自动静默检查新版本（仅提示，绝不擅自下载）</label>
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn btn-secondary">保存更新源并立即检查</button>
+          </div>
+        </form>
+      </details>
+    </div>
+  </div>
+
+  <!-- Confirmation Gate Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">人工确认关卡</h3>
+        <button type="button" class="btn btn-xs btn-secondary" id="btnCloseConfirm">取消</button>
+      </div>
+      <p id="confirmModalDesc" class="muted"></p>
+      <div class="field full">
+        <label for="confirmNote">备注（可选）</label>
+        <input id="confirmNote" type="text" placeholder="审批说明或拒绝原因" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="btnRejectGate">拒绝并中止</button>
+        <button type="button" class="btn btn-primary" id="btnApproveGate">确认放行并继续</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

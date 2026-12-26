@@ -1,0 +1,158 @@
+PatchHub v2.1.0 — Third-Party Software, AI Models, Trademark & License Notices
+==============================================================================
+
+PatchHub v2.1.0 is an open-source cross-platform video local-patch generation,
+10-bit color-locked compositing, and multi-account browser orchestration suite.
+All PatchHub first-party code (`patch_hub/`, `core/`, `web/`, `scripts/`,
+`tests/`, and `installer/`) is licensed under the permissive MIT License (see
+`LICENSE` in the root directory) and shipped in 100% plain-text source form so
+packaging, upgrading, and long-term maintenance remain completely free of
+copyright, trademark, or hidden license traps ("封装、升级、维护均无版权问题").
+
+Machine-verifiable compliance and live Software Bill of Materials (`SBOM_LICENSES.json`)
+can be audited at any time via `python scripts/audit_compliance.py` or `GET /api/compliance`.
+
+------------------------------------------------------------------------------
+0. Explicit Certification of Removed Viral / Non-Commercial Components (v2.1.0)
+------------------------------------------------------------------------------
+PatchHub v2.1.0 explicitly certifies that the following components present in
+legacy pre-v2 builds have been 100% REMOVED from the codebase, Python runtime,
+browser extension, and release archives:
+  1. REMOVED `pykeepass` (GPL-3.0), `pycryptodomex`, and `construct` — replaced
+     by first-party MIT `patch_hub/integrations/kdbx_pure.py` built solely on
+     `cryptography` (Apache-2.0 / BSD-3-Clause) and `argon2-cffi` (MIT).
+  2. REMOVED `PySide6` / `PySide6_Essentials` and `shiboken6` (LGPL-3.0 Qt6) —
+     replaced by a zero-bloat native Edge/Chrome `--app` Web Workbench shell
+     (`patch_hub/desktop.py`) and MIT C# Win32 x64 launcher (`PatchHub.exe`).
+  3. REMOVED `ffmpeg-core.wasm` (`@ffmpeg/core`, GPL-2.0) and `@ffmpeg/ffmpeg`
+     from `browser/ext/flow-ext.xpi` (`0` `.wasm` files remain inside the XPI,
+     and external auto-update feed URL is cleared: `DEFAULT_UPDATE_FEED_URL = ''`).
+  4. REMOVED / EXCLUDED all `CC-BY-NC-4.0` non-commercial AI weights (including
+     Depth-Anything-V2 Base / Large / Giant and any non-commercial face/matting
+     checkpoints). Duplicate `engine/models/` has also been deduplicated into
+     the single canonical `models/` directory.
+
+------------------------------------------------------------------------------
+1. Bundled AI Models & Vision Classifiers (100% Commercial-Safe Permissive)
+------------------------------------------------------------------------------
+All 4 bundled model files in `models/` carry permissive commercial-safe licenses
+and are hash-verified by `scripts/audit_compliance.py`:
+
+- SAM 2.1 Hiera Tiny & SAM 2.1 Hiera Base+
+  * Copyright: Copyright (c) Meta Platforms, Inc. and affiliates.
+  * License: Apache License 2.0 (commercial use permitted; see `licenses/Apache-2.0.txt`)
+  * Upstream: https://github.com/facebookresearch/sam2
+  * Canonical Paths & Verified SHA-256 Checksums:
+      - `models/sam2.1-hiera-tiny/model.safetensors`
+        SHA-256: 48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7
+      - `models/sam2.1-hiera-base-plus/model.safetensors`
+        SHA-256: 2012733a0de5d03efd1bba550a2847c4551be9ef2e0d497c83074df66189f780
+
+- YuNet 5-Point Face Detector (`face_detection_yunet_2023mar.onnx`)
+  * Copyright: Copyright (c) 2021-2023 Shiqi Yu / OpenCV Zoo Contributors
+  * License: MIT License (commercial use permitted)
+  * Upstream: https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+  * Canonical Path & Verified SHA-256 Checksum:
+      - `models/face_detection_yunet_2023mar.onnx`
+        SHA-256: 8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4
+
+- OpenCV Frontal Face Haar Cascade (`haarcascade_frontalface_default.xml`)
+  * Copyright: Copyright (C) 2000, Intel Corporation
+  * License: BSD-3-Clause / Intel OpenCV License Agreement (commercial use
+    permitted; Intel name may not be used to endorse derived products)
+  * Upstream: https://github.com/opencv/opencv/blob/4.12.0/data/haarcascades/haarcascade_frontalface_default.xml
+  * Canonical Path & Verified SHA-256 Checksum:
+      - `models/haarcascade_frontalface_default.xml`
+        SHA-256: 0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0
+
+- Depth-Anything-V2-Small (Optional On-Demand Only, Not Bundled by Default)
+  * Model ID: `depth-anything/Depth-Anything-V2-Small-hf`
+  * License: Apache License 2.0 (Small variant ONLY; CC-BY-NC-4.0 Base/Large/Giant are banned)
+  * Upstream: https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf
+
+------------------------------------------------------------------------------
+2. First-Party Web UI Fonts, Icons & Visual Assets (`web/` & `installer/`)
+------------------------------------------------------------------------------
+- `web/index.html`, `web/styles.css`, and `web/app.js` use 100% operating-system
+  native font stacks (`-apple-system`, `BlinkMacSystemFont`, `"Segoe UI"`,
+  `"PingFang SC"`, `"Microsoft YaHei"`, `sans-serif`, `ui-monospace`).
+- Zero third-party commercial or copyrighted `.ttf` / `.otf` / `.woff` / `.woff2`
+  font files and zero third-party stock icons or copyrighted artwork are bundled.
+- All UI graphics, canvas overlays, and application icons (`browser/app.ico`,
+  `installer/macos/PatchHub.icns`) are 100% first-party geometric vector/raster
+  assets covered by PatchHub's MIT License.
+
+------------------------------------------------------------------------------
+3. Unmodified Mozilla Firefox ESR Runtime & Trademark Notice (`MPL-2.0`)
+------------------------------------------------------------------------------
+- Mozilla Firefox ESR 153.8.0 (`browser/firefox/` on Windows x64; installed from
+  official Mozilla ESR DMG on macOS Apple Silicon)
+  * License: Mozilla Public License 2.0 (MPL-2.0; see `licenses/MPL-2.0.txt`)
+  * Official Upstream Source URL: https://hg.mozilla.org/releases/mozilla-esr153
+  * Source Revision (SourceStamp): 44242c0bf7eef0918a458568730d8e36022e0743
+  * Mozilla Trademark Non-Affiliation & Unmodified Binary Notice:
+    PatchHub bundles unmodified official Mozilla Firefox ESR executables with
+    intact Mozilla detached cryptographic signatures (`firefox.exe.sig`,
+    `xul.dll.sig`, `plugin-container.exe.sig`), configured solely through
+    standard external enterprise policies (`distribution/policies.json`) and
+    AutoConfig (`mozilla.cfg`). PatchHub is an independent open-source project
+    and is NOT affiliated with, sponsored by, authorized by, or endorsed by the
+    Mozilla Foundation or Mozilla Corporation. "Mozilla" and "Firefox" are
+    registered trademarks of the Mozilla Foundation.
+
+- Bundled Multi-Account Extension (`browser/ext/flow-ext.xpi`, v2.0.1)
+  * First-party automation extension with external auto-update feed disabled
+    (`DEFAULT_UPDATE_FEED_URL = ''`) and zero embedded `.wasm` binaries.
+
+------------------------------------------------------------------------------
+4. Standalone FFmpeg 7.1 & PyAV 18.1.0 Media Stack (`GPL-3.0` Compliance)
+------------------------------------------------------------------------------
+- Standalone FFmpeg 7.1 Executable (via `imageio-ffmpeg` 0.6.0, BSD-2-Clause wrapper)
+  * Build Configuration: Compiled with `--enable-gpl --enable-version3` codecs
+    (`libx264`, `libx265`, `libxvid`, `libvidstab`, `librubberband`).
+  * Effective Binary License: GNU General Public License v3.0 (see `licenses/GPL-3.0.txt`)
+  * Official Upstream Source: https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz
+  * Build Scripts & Recipes:  https://www.gyan.dev/ffmpeg/builds/
+
+- PyAV 18.1.0 (`av` Python binding + `av.libs/` FFmpeg shared libraries)
+  * PyAV Wrapper License: BSD-3-Clause (https://github.com/PyAV-Org/PyAV)
+  * Bundled `av.libs` Codec DLLs: Prebuilt wheel links GPLv3 codecs (`libx264`,
+    `libx265`, `libopencore-amrnb/wb`); upstream build scripts and exact library
+    sources are published at https://github.com/PyAV-Org/pyav-ffmpeg.
+
+  [Why PatchHub Packaging, Upgrading & Maintenance Are 100% Compliant]
+  1. Rendered Video Output Freedom: Under GPLv3 Section 0 & Section 2, running
+     FFmpeg / PyAV to process videos NEVER extends GPL to rendered `.mp4`/`.mov`
+     deliverables; users hold 100% commercial rights to all output videos.
+  2. Complete Source Transparency: PatchHub ships 100% of its first-party source
+     code in plain text under the GPLv3-compatible MIT License (`LICENSE`),
+     together with `licenses/GPL-3.0.txt` and official upstream FFmpeg 7.1 and
+     PyAV 18.1.0 source URLs, satisfying GPLv3 redistribution requirements for
+     packaging, in-place upgrades (`scripts/upgrade_app.py`), and maintenance.
+  3. Optional LGPL-Only Hardware-Encoder Mode (for Closed-Source Forks):
+     PatchHub v2.1.0 prioritizes OS/GPU hardware encoders (`hevc_nvenc`,
+     `hevc_videotoolbox`, `hevc_qsv`, `hevc_amf` with direct `p010le` streaming,
+     and `h264_nvenc` / `h264_videotoolbox` / `libopenh264` / `mpeg4` for CFR
+     patch repair). To redistribute a closed-source derivative without GPLv3
+     codecs, point `FFMPEG_BIN` (or `config/settings.json`) to an LGPL-2.1-only
+     FFmpeg binary built without `--enable-gpl` and install PyAV compiled against
+     that LGPL FFmpeg (`pip install av --no-binary av`).
+
+------------------------------------------------------------------------------
+5. Python 3.13/3.14 Runtime & Permissive Scientific Stack (`SBOM_LICENSES.json`)
+------------------------------------------------------------------------------
+- CPython Runtime: PSF-2.0 (https://www.python.org)
+- PyTorch (`2.11.0+cu130` / Apple MPS) & TorchVision: BSD-3-Clause
+- NVIDIA CUDA 13 & cuDNN 9 Runtime Libraries (Windows x64): NVIDIA CUDA / cuDNN
+  Redistributable EULA (https://docs.nvidia.com/cuda/eula/index.html)
+- OpenCV (`opencv-python` / `opencv-python-headless` 5.0.0): Apache-2.0
+- FastAPI, Pydantic, Argon2-CFFI, Rich, Typer, MCP SDK, PyJWT, PyOTP, PyYAML,
+  Watchfiles, H11, Iniconfig, Pluggy, Pytest, Pillow (MIT-CMU): MIT
+- Starlette, Uvicorn, HTTPX, HTTPCore, Click, Jinja2, MarkupSafe, LXML, NumPy,
+  SciPy, NetworkX, Psutil, Python-Dotenv, SSE-Starlette, Websockets: BSD-2/3-Clause
+- Cryptography (`Apache-2.0 OR BSD-3-Clause`), Transformers, Accelerate,
+  Safetensors, HuggingFace-Hub, Python-Multipart, OpenTelemetry-API: Apache-2.0
+- Certifi (`MPL-2.0`), Tqdm (`MPL-2.0 AND MIT`), Shellingham (`ISC`),
+  PyWin32 & Typing-Extensions (`PSF-2.0`).
+See `SBOM_LICENSES.json` (generated by `scripts/audit_compliance.py`) for the
+complete package-by-package inventory and exact versions.

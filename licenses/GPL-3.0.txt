@@ -1,0 +1,93 @@
+GNU General Public License Version 3 (29 June 2007) — Statutory Notice & Corresponding Source Disclosure
+========================================================================================================
+
+Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+Canonical Official Full Text: https://www.gnu.org/licenses/gpl-3.0.txt
+HTML Reference Copy:          https://www.gnu.org/licenses/gpl-3.0.html
+
+--------------------------------------------------------------------------------
+1. Statutory GPLv3 Notice
+--------------------------------------------------------------------------------
+Certain standalone media processing executables and dynamically linked codec
+libraries bundled with PatchHub v2.1.0 are free software distributed under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License (29 June 2007), or (at your option)
+any later version.
+
+Those GPLv3-covered media components are distributed in the hope that they will
+be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. Look up the complete text
+of the GNU General Public License v3.0 at <https://www.gnu.org/licenses/gpl-3.0.txt>.
+
+--------------------------------------------------------------------------------
+2. Covered Third-Party Media Components & Corresponding Source Repositories
+--------------------------------------------------------------------------------
+PatchHub first-party code (`patch_hub/`, `core/`, `web/`, `scripts/`, `installer/`)
+is 100% licensed under the permissive MIT License (see root `LICENSE`) and is
+distributed in complete, human-readable, plain-text source form inside every
+PatchHub package and upgrade archive.
+
+The ONLY GPLv3-governed components present in the Windows portable runtime are:
+
+A. Standalone FFmpeg 7.1 CLI Executable (invoked as a separate OS subprocess via
+   `imageio-ffmpeg` / `FFMPEG_BIN`):
+   - Build Configuration: Includes `--enable-gpl --enable-version3` codecs
+     (`libx264`, `libx265`, `libxvid`, `libvidstab`, `librubberband`).
+   - Effective Binary License: GNU General Public License v3.0 (GPL-3.0-or-later)
+   - Official Upstream FFmpeg 7.1 Source Archive:
+     https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz
+   - Upstream Build Scripts, Patches & Library Sources:
+     https://www.gyan.dev/ffmpeg/builds/
+     https://code.videolan.org/videolan/x264
+     https://bitbucket.org/multicoreware/x265_git
+
+B. PyAV 18.1.0 (`av` package in `engine/runtime/Lib/site-packages/av` and
+   shared codec DLLs in `engine/runtime/Lib/site-packages/av.libs/`):
+   - PyAV Python Wrapper License: BSD-3-Clause
+     Upstream Source: https://github.com/PyAV-Org/PyAV/releases/tag/v18.1.0
+   - Prebuilt Codec Shared Libraries (`av.libs/*.dll`): Built with GPLv3 codecs
+     (`libx264`, `libx265`, `libopencore-amrnb`, `libopencore-amrwb`), making
+     the combined prebuilt wheel binary subject to GPLv3 when redistributed.
+   - Exact Corresponding Build Scripts & Library Source Tarballs:
+     https://github.com/PyAV-Org/pyav-ffmpeg
+
+NOTE ON REMOVED GPL/LGPL COMPONENTS IN PATCHHUB v2.1.0:
+- `pykeepass` (GPL-3.0) has been 100% REMOVED (replaced by MIT first-party
+  `patch_hub/integrations/kdbx_pure.py` using Apache-2.0/BSD `cryptography` and
+  MIT `argon2-cffi`).
+- `ffmpeg-core.wasm` (GPL-2.0) inside `browser/ext/flow-ext.xpi` has been 100%
+  REMOVED (`0` `.wasm` binaries remain inside `flow-ext.xpi`).
+- `PySide6` & `shiboken6` (LGPL-3.0) have been 100% REMOVED.
+
+--------------------------------------------------------------------------------
+3. Summary of Key GPLv3 Statutory Provisions (Sections 0–17)
+--------------------------------------------------------------------------------
+- Sections 0–2 (Basic Permissions): Grants recipients the unrestricted freedom
+  to run the covered program for any purpose (commercial or internal), study and
+  modify its source code, and redistribute verbatim or modified copies.
+  IMPORTANT: Output data produced by running FFmpeg / PatchHub (such as rendered
+  10-bit HEVC `.mp4` / `.mov` videos) is NOT covered by the GPL; users own 100%
+  unencumbered rights to all rendered video deliverables.
+- Sections 4–6 (Conveying Verbatim/Modified Source & Non-Source Forms):
+  Conveying object code requires providing or offering Corresponding Source
+  (satisfied for PatchHub by shipping 100% plain-text MIT source code directly
+  inside every release archive alongside upstream FFmpeg 7.1 and PyAV 18.1.0
+  source repositories and build recipes listed in Section 2 above) and preserving
+  user installation freedom (no Tivoization; all scripts and binaries in
+  PatchHub run unlocked without cryptographic execution restrictions).
+- Sections 15–17 (Disclaimer of Warranty & Limitation of Liability):
+  Covered software is provided "AS IS" without warranty of any kind, and in no
+  event shall copyright holders or contributors be liable for damages.
+
+--------------------------------------------------------------------------------
+4. Optional Pure-LGPL / Proprietary Redistribution Guide
+--------------------------------------------------------------------------------
+If an enterprise ever wishes to redistribute a proprietary closed-source fork
+without GPLv3 obligations:
+1. Point environment variable `FFMPEG_BIN` (or `config/settings.json`) to an
+   LGPL-2.1-only FFmpeg build compiled WITHOUT `--enable-gpl` / `libx264` /
+   `libx265`. PatchHub v2.1.0 natively uses hardware 10-bit encoders
+   (`hevc_nvenc` on NVIDIA GPUs, `hevc_videotoolbox` on Apple Silicon,
+   `hevc_qsv` / `hevc_amf`) and LGPL-safe H.264 fallbacks (`h264_nvenc`,
+   `h264_videotoolbox`, `libopenh264`, `mpeg4`).
+2. Install PyAV compiled against that LGPL-only FFmpeg (`pip install av --no-binary av`).

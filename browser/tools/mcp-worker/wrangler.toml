@@ -1,0 +1,22 @@
+name = "huohu-mcp"
+main = "worker.js"
+compatibility_date = "2026-03-01"
+workers_dev = true
+
+[observability]
+enabled = true
+
+# Cloudflare 免费版原生支持的 SQLite Durable Object（负责毫秒级唤醒本机长轮询 + 离线排队持久化）
+[[durable_objects.bindings]]
+name = "FLOW_HUB"
+class_name = "FlowBrowserHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["FlowBrowserHub"]
+
+# 【可选增强】如果你在 Cloudflare 开通了 R2 存储，取消下面 3 行注释并创建桶 `npx wrangler r2 bucket create huohu-mcp-files`
+# 开启后，Colab / Flow / Dola 生成的 MP4 除了直传 Google 网盘外，还会直接存入 Worker 服务器生成 7 天免登录高速播放直链给远程 AI 客户端！
+# [[r2_buckets]]
+# binding = "MUSE_FILES"
+# bucket_name = "huohu-mcp-files"

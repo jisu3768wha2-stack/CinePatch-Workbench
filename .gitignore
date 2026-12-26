@@ -1,0 +1,49 @@
+# Secrets, credentials, and local env files
+.env
+.env.*
+!.env.example
+*.kdbx
+*.kdbx.*
+*.pem
+*.key
+*.pfx
+*.p12
+.muse-secrets.local.json
+.mcp-secrets.local.json
+ai-endpoint*.json
+bam-ai-*.json
+cookies.sqlite*
+key4.db
+logins.json
+
+# OS shortcuts / user-specific runtime data
+打开账号浏览器.lnk
+.DS_Store
+Thumbs.db
+projects/
+user_data/
+.cache/
+.upgrade_backup/
+*.bak
+*.bak*
+*.log
+*.tmp
+
+# Heavy bundled runtimes, deps, large AI weights (>100MB GitHub limit), and build artifacts
+.deps/
+.venv/
+engine/runtime/
+engine/support/
+engine/models/
+browser/firefox/
+models/**/*.safetensors
+config/settings.json
+dist/
+release/
+node_modules/
+.wrangler/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
