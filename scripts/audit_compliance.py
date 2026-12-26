@@ -1,4 +1,4 @@
-"""Machine-verifiable copyright, open-source license, trademark, secret & SBOM auditor for PatchHub v2.1.0."""
+"""Machine-verifiable copyright, open-source license, trademark, secret & SBOM auditor for CinePatchWorkbench (影视补丁工作台)."""
 
 from __future__ import annotations
 
@@ -274,7 +274,7 @@ def run_compliance_audit(root: Path = PATCHHUB_ROOT, write_sbom: bool = True) ->
     issues: list[str] = []
 
     version_file = root / "VERSION"
-    version = version_file.read_text(encoding="utf-8").strip() if version_file.is_file() else "2.1.0"
+    version = version_file.read_text(encoding="utf-8").strip() if version_file.is_file() else "1.0.0"
 
     # 1. Verify required license & notice files exist and are non-empty
     license_status: dict[str, bool] = {}
@@ -458,7 +458,7 @@ def run_compliance_audit(root: Path = PATCHHUB_ROOT, write_sbom: bool = True) ->
 
     sbom_payload: dict[str, Any] = {
         "schema_version": "1.0",
-        "product": "PatchHub",
+        "product": "CinePatchWorkbench",
         "version": version,
         "first_party_license": "MIT",
         "removed_banned_components": [
@@ -531,9 +531,9 @@ def run_compliance_audit(root: Path = PATCHHUB_ROOT, write_sbom: bool = True) ->
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Audit PatchHub open-source license, model SHA-256, secret, and SBOM compliance."
+        description="Audit CinePatchWorkbench open-source license, model SHA-256, secret, and SBOM compliance."
     )
-    parser.add_argument("--root", type=str, default=str(PATCHHUB_ROOT), help="PatchHub root directory")
+    parser.add_argument("--root", type=str, default=str(PATCHHUB_ROOT), help="CinePatchWorkbench root directory")
     parser.add_argument("--no-write-sbom", action="store_true", help="Do not write SBOM_LICENSES.json")
     args = parser.parse_args()
 

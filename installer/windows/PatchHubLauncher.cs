@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// PatchHub v2.1.0 — Native Windows x64 Windowless Launcher (PatchHub.exe)
+// CinePatchWorkbench (影视补丁工作台 v1.0.0) — Native Windows x64 Windowless Launcher (CinePatchWorkbench.exe)
 // Compiled with .NET Framework 4.x x64 csc.exe (C# 5 compatible).
 
 using System;
@@ -10,12 +10,12 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("影视补丁工作台")]
-[assembly: AssemblyDescription("影视补丁工作台 v1.0.0 Native x64 Windowless Launcher")]
+[assembly: AssemblyTitle("CinePatchWorkbench")]
+[assembly: AssemblyDescription("影视补丁工作台 (CinePatchWorkbench) v1.0.0 Native x64 Windowless Launcher")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("影视补丁工作台")]
-[assembly: AssemblyProduct("影视补丁工作台")]
-[assembly: AssemblyCopyright("Copyright (c) 2026 影视补丁工作台 (MIT License)")]
+[assembly: AssemblyCompany("CinePatchWorkbench")]
+[assembly: AssemblyProduct("CinePatchWorkbench (影视补丁工作台)")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 CinePatchWorkbench Contributors (MIT License)")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 [assembly: ComVisible(false)]

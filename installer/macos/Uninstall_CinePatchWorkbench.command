@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # SPDX-License-Identifier: MIT
-# PatchHub v2.1.0 — macOS Clean Uninstaller (Safeguards user projects & config by default)
+# CinePatchWorkbench v1.0.0 — macOS Clean Uninstaller (Safeguards user projects & config)
 
 ASSUME_YES=0
 PURGE_DATA=0
@@ -15,19 +15,21 @@ for arg in "$@"; do
 done
 
 echo "=================================================================="
-echo "  PatchHub v2.1.0 · macOS 卸载工具（默认安全保护用户工程与配置）"
+echo "  影视补丁工作台 v1.0.0 (CinePatchWorkbench) · macOS 卸载工具"
 echo "=================================================================="
 
 TARGETS=()
-if [ -d "/Applications/PatchHub.app" ]; then
-  TARGETS+=("/Applications/PatchHub.app")
-fi
-if [ -d "$HOME/Applications/PatchHub.app" ]; then
-  TARGETS+=("$HOME/Applications/PatchHub.app")
-fi
+for app_name in "CinePatchWorkbench.app" "PatchHub.app"; do
+  if [ -d "/Applications/$app_name" ]; then
+    TARGETS+=("/Applications/$app_name")
+  fi
+  if [ -d "$HOME/Applications/$app_name" ]; then
+    TARGETS+=("$HOME/Applications/$app_name")
+  fi
+done
 
 if [ "${#TARGETS[@]}" -eq 0 ]; then
-  echo "[提示] 未在 /Applications 或 ~/Applications 中检测到已安装的 PatchHub.app。"
+  echo "[提示] 未在 /Applications 或 ~/Applications 中检测到已安装的 影视补丁工作台。"
   exit 0
 fi
 
@@ -37,7 +39,7 @@ for t in "${TARGETS[@]}"; do
 done
 
 if [ "$ASSUME_YES" -ne 1 ]; then
-  printf "\n确定要卸载 PatchHub.app 吗？（用户工程将自动备份至 ~/Documents）[y/N]: "
+  printf "\n确定要卸载吗？（用户工程将自动备份至 ~/Documents）[y/N]: "
   read -r REPLY
   case "$REPLY" in
     [yY]|[yY][eE][sS]) ;;
@@ -49,7 +51,7 @@ if [ "$ASSUME_YES" -ne 1 ]; then
 fi
 
 STAMP="$(date +%Y%m%d_%H%M%S)"
-BACKUP_BASE="$HOME/Documents/PatchHub_UserData_Backup_${STAMP}"
+BACKUP_BASE="$HOME/Documents/CinePatchWorkbench_UserData_Backup_${STAMP}"
 BACKED_UP=0
 
 for APP_PATH in "${TARGETS[@]}"; do
@@ -79,4 +81,4 @@ done
 if [ "$BACKED_UP" -eq 1 ]; then
   echo "[已保护用户数据] 您的工程与配置文件已安全备份至: $BACKUP_BASE"
 fi
-echo "[完成] PatchHub v2.1.0 已从 macOS 卸载。"
+echo "[完成] 影视补丁工作台 v1.0.0 已从 macOS 卸载。"

@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# PatchHub v2.1.0 — macOS Apple Silicon .app bundle & optional .dmg builder
+# CinePatchWorkbench (影视补丁工作台 v1.0.0) — macOS Apple Silicon .app bundle & optional .dmg builder
 # Cross-platform automated installer zip builder: python3 scripts/build_installers.py
 # Privacy-audited: strictly excludes projects/, .cache/, dist/, *.kdbx, cookies, tokens, and Windows binaries.
 # Usage:
-#   ./build_macos_app.sh              # Build PatchHub.app inside dist/macos/
-#   ./build_macos_app.sh --dmg        # Also create compressed PatchHub_v2.1.0_macOS_AppleSilicon.dmg
+#   ./build_macos_app.sh              # Build CinePatchWorkbench.app inside dist/macos/
+#   ./build_macos_app.sh --dmg        # Also create compressed CinePatchWorkbench_v1.0.0_macOS_AppleSilicon.dmg
 #   ./build_macos_app.sh --dry-run    # Print plan without copying or creating archives
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-VERSION="$(cat "$REPO_ROOT/VERSION" 2>/dev/null | tr -d '[:space:]' || echo '2.1.0')"
-APP_NAME="PatchHub"
-BUNDLE_ID="local.patchhub.workbench"
+VERSION="$(cat "$REPO_ROOT/VERSION" 2>/dev/null | tr -d '[:space:]' || echo '1.0.0')"
+APP_NAME="CinePatchWorkbench"
+BUNDLE_ID="local.cinepatch.workbench"
 OUT_DIR="$REPO_ROOT/dist/macos"
 APP_BUNDLE="$OUT_DIR/${APP_NAME}.app"
 DMG_PATH="$REPO_ROOT/dist/${APP_NAME}_v${VERSION}_macOS_AppleSilicon.dmg"
@@ -36,7 +36,7 @@ for arg in "$@"; do
   esac
 done
 
-echo "[PatchHub v${VERSION}] macOS Apple Silicon App Bundle Builder"
+echo "[CinePatchWorkbench v${VERSION}] macOS Apple Silicon App Bundle Builder"
 echo "  Source root : $REPO_ROOT"
 echo "  App bundle  : $APP_BUNDLE"
 echo "  Create DMG  : $BUILD_DMG"
@@ -55,11 +55,11 @@ mkdir -p "$APP_BUNDLE/Contents/MacOS"
 mkdir -p "$APP_BUNDLE/Contents/Resources/app"
 
 # 1. Copy first-party Apple .icns icon
-if [ -f "$SCRIPT_DIR/PatchHub.icns" ]; then
-  cp -f "$SCRIPT_DIR/PatchHub.icns" "$APP_BUNDLE/Contents/Resources/PatchHub.icns"
+if [ -f "$SCRIPT_DIR/CinePatchWorkbench.icns" ]; then
+  cp -f "$SCRIPT_DIR/CinePatchWorkbench.icns" "$APP_BUNDLE/Contents/Resources/CinePatchWorkbench.icns"
 fi
 
-# 2. Generate Info.plist referencing PatchHub.icns & arm64 priority
+# 2. Generate Info.plist referencing CinePatchWorkbench.icns & arm64 priority
 cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -78,9 +78,9 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleExecutable</key>
-  <string>PatchHubLauncher</string>
+  <string>CinePatchWorkbenchLauncher</string>
   <key>CFBundleIconFile</key>
-  <string>PatchHub.icns</string>
+  <string>CinePatchWorkbench.icns</string>
   <key>LSMinimumSystemVersion</key>
   <string>14.0</string>
   <key>LSArchitecturePriority</key>
@@ -94,7 +94,7 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
 EOF
 
 # 3. Generate native launcher executable invoking zero-bloat desktop app shell
-cat > "$APP_BUNDLE/Contents/MacOS/PatchHubLauncher" <<'EOF'
+cat > "$APP_BUNDLE/Contents/MacOS/CinePatchWorkbenchLauncher" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 export PYTORCH_ENABLE_MPS_FALLBACK=1
@@ -130,7 +130,7 @@ fi
 
 exec "$APP_ROOT/安装与启动_macOS.command"
 EOF
-chmod 755 "$APP_BUNDLE/Contents/MacOS/PatchHubLauncher"
+chmod 755 "$APP_BUNDLE/Contents/MacOS/CinePatchWorkbenchLauncher"
 
 # 4. Copy clean runtime payloads (strictly excluding private data, caches, Windows binaries, secrets)
 DEST="$APP_BUNDLE/Contents/Resources/app"
@@ -204,10 +204,10 @@ fi
 
 chmod 755 "$DEST/启动工作台_macOS.command" "$DEST/安装与启动_macOS.command" "$DEST/scripts/patchhub.sh" 2>/dev/null || true
 
-# Copy one-click installer & uninstaller commands next to PatchHub.app
-cp -f "$SCRIPT_DIR/双击安装_Install_PatchHub.command" "$OUT_DIR/双击安装_Install_PatchHub.command"
-cp -f "$SCRIPT_DIR/卸载_Uninstall_PatchHub.command" "$OUT_DIR/卸载_Uninstall_PatchHub.command"
-chmod 755 "$OUT_DIR/双击安装_Install_PatchHub.command" "$OUT_DIR/卸载_Uninstall_PatchHub.command"
+# Copy one-click installer & uninstaller commands next to CinePatchWorkbench.app
+cp -f "$SCRIPT_DIR/Install_CinePatchWorkbench.command" "$OUT_DIR/Install_CinePatchWorkbench.command"
+cp -f "$SCRIPT_DIR/Uninstall_CinePatchWorkbench.command" "$OUT_DIR/Uninstall_CinePatchWorkbench.command"
+chmod 755 "$OUT_DIR/Install_CinePatchWorkbench.command" "$OUT_DIR/Uninstall_CinePatchWorkbench.command"
 
 # 5. Local ad-hoc codesign on macOS
 if [ "$(uname -s)" = "Darwin" ]; then
@@ -225,8 +225,8 @@ if [ "$BUILD_DMG" -eq 1 ]; then
   STAGING="$(mktemp -d)"
   trap 'rm -rf "$STAGING"' EXIT
   cp -R "$APP_BUNDLE" "$STAGING/"
-  cp -f "$SCRIPT_DIR/双击安装_Install_PatchHub.command" "$STAGING/"
-  cp -f "$SCRIPT_DIR/卸载_Uninstall_PatchHub.command" "$STAGING/"
+  cp -f "$SCRIPT_DIR/Install_CinePatchWorkbench.command" "$STAGING/"
+  cp -f "$SCRIPT_DIR/Uninstall_CinePatchWorkbench.command" "$STAGING/"
   ln -s /Applications "$STAGING/Applications"
   rm -f "$DMG_PATH"
   hdiutil create -volname "${APP_NAME} v${VERSION}" -srcfolder "$STAGING" -ov -format UDZO "$DMG_PATH"

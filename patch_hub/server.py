@@ -367,7 +367,7 @@ def create_app(
     store = JobStore(settings=cfg)
     pipe = pipeline or PatchPipeline(settings=cfg, store=store)
 
-    app = FastAPI(title="PatchHub API", version=__version__)
+    app = FastAPI(title="CinePatchWorkbench API", version=__version__)
     app.state.settings = cfg
     app.state.pipeline = pipe
     app.state.session_token = _load_or_create_session_token(cfg)
@@ -456,7 +456,7 @@ def create_app(
     async def index() -> HTMLResponse:
         idx = web_dir / "index.html"
         if not idx.is_file():
-            return HTMLResponse("<h1>PatchHub</h1><p>Web UI not found.</p>", status_code=404)
+            return HTMLResponse("<h1>CinePatchWorkbench</h1><p>Web UI not found.</p>", status_code=404)
         html = idx.read_text(encoding="utf-8")
         meta_tag = f'<meta name="patchhub-token" content="{app.state.session_token}" />'
         if "</head>" in html:
@@ -470,7 +470,7 @@ def create_app(
         return {
             "ok": True,
             "version": __version__,
-            "service": "PatchHub",
+            "service": "CinePatchWorkbench",
             "architecture": "unified-single-engine",
         }
 

@@ -1,28 +1,29 @@
-; PatchHub v2.1.0 — Windows x64 Inno Setup Alternative Installer Script
-; Primary automated executable builder: scripts\build_installers.py -> dist\PatchHub_v2.1.0_Setup_Windows_x64.exe
+; CinePatchWorkbench (影视补丁工作台 v1.0.0) — Windows x64 Inno Setup Alternative Installer Script
+; Primary automated executable builder: scripts\build_installers.py -> dist\CinePatchWorkbench_v1.0.0_Setup_Windows_x64.exe
 ; Excludes all private/runtime user data: projects/, .cache/, dist/, *.kdbx, cookies, tokens.
 
-#define MyAppName "PatchHub"
-#define MyAppVersion "2.1.0"
-#define MyAppPublisher "PatchHub Open Source"
-#define MyAppExeName "PatchHub.exe"
+#define MyAppName "CinePatchWorkbench"
+#define MyAppDisplayName "影视补丁工作台"
+#define MyAppVersion "1.0.0"
+#define MyAppPublisher "CinePatchWorkbench Open Source"
+#define MyAppExeName "CinePatchWorkbench.exe"
 #define MySourceRoot "..\.."
 
 [Setup]
 AppId={{7D9E4A1B-2C3D-4F5A-8B6C-9D0E1F2A3B4C}
-AppName={#MyAppName}
+AppName={#MyAppDisplayName} ({#MyAppName})
 AppVersion={#MyAppVersion}
-AppVerName={#MyAppName} v{#MyAppVersion}
+AppVerName={#MyAppDisplayName} v{#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 DefaultDirName={localappdata}\Programs\{#MyAppName}
-DefaultGroupName={#MyAppName}
+DefaultGroupName={#MyAppDisplayName}
 AllowNoIcons=yes
 LicenseFile={#MySourceRoot}\LICENSE
 InfoBeforeFile={#MySourceRoot}\THIRD_PARTY_LICENSES.txt
 OutputDir={#MySourceRoot}\dist
-OutputBaseFilename=PatchHub_v{#MyAppVersion}_InnoSetup_Windows_x64
+OutputBaseFilename=CinePatchWorkbench_v{#MyAppVersion}_InnoSetup_Windows_x64
 SetupIconFile={#MySourceRoot}\browser\app.ico
-UninstallDisplayIcon={app}\PatchHub.exe
+UninstallDisplayIcon={app}\CinePatchWorkbench.exe
 Compression=lzma2/fast
 SolidCompression=yes
 WizardStyle=modern
@@ -48,8 +49,8 @@ Name: "{app}\.cache"
 
 [Files]
 ; Native x64 launcher, uninstaller, licenses, SBOM & docs
-Source: "{#MySourceRoot}\PatchHub.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#MySourceRoot}\installer\windows\bin\Uninstall_PatchHub.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MySourceRoot}\CinePatchWorkbench.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MySourceRoot}\installer\windows\bin\Uninstall_CinePatchWorkbench.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#MySourceRoot}\VERSION"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#MySourceRoot}\pyproject.toml"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#MySourceRoot}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
@@ -83,12 +84,12 @@ Source: "{#MySourceRoot}\models\*"; DestDir: "{app}\models"; Flags: ignoreversio
 Source: "{#MySourceRoot}\browser\*"; DestDir: "{app}\browser"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "__pycache__,*.pyc,*.pyo,*.bak,*.bak_*,*.log,*.tmp,*.kdbx,*.kdbx.*,cookies.sqlite,key4.db,logins.json,ai-endpoint.json,bam-ai-endpoint.json,bam-ai-config.json,.muse-secrets.local.json,.mcp-secrets.local.json,.env,user_data,user_data\*,profile,profile\*,node_modules,node_modules\*,.wrangler,.wrangler\*"
 
 [Icons]
-Name: "{group}\{#MyAppName} v{#MyAppVersion}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\PatchHub.exe"; Tasks: startmenu
-Name: "{group}\卸载 {#MyAppName}"; Filename: "{uninstallexe}"; Tasks: startmenu
-Name: "{autodesktop}\{#MyAppName} v{#MyAppVersion}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\PatchHub.exe"; Tasks: desktopicon
+Name: "{group}\{#MyAppDisplayName} v{#MyAppVersion}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\CinePatchWorkbench.exe"; Tasks: startmenu
+Name: "{group}\卸载 {#MyAppDisplayName}"; Filename: "{uninstallexe}"; Tasks: startmenu
+Name: "{autodesktop}\{#MyAppDisplayName} v{#MyAppVersion}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\CinePatchWorkbench.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "启动 {#MyAppName} v{#MyAppVersion} 桌面工作台"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Description: "启动 {#MyAppDisplayName} v{#MyAppVersion} 桌面工作台"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\.cache"

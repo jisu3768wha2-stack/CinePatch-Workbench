@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "product": "PatchHub",
+  "product": "CinePatchWorkbench",
   "version": "1.0.0",
   "first_party_license": "MIT",
   "removed_banned_components": [

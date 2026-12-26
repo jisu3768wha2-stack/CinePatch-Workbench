@@ -720,14 +720,16 @@ class UpdateManager:
 
                 with zipfile.ZipFile(pkg_path, "r") as zf:
                     names = zf.namelist()
-                is_macos_bundle = any("PatchHub.app/" in n for n in names)
+                is_macos_bundle = any(
+                    ("CinePatchWorkbench.app/" in n or "PatchHub.app/" in n) for n in names
+                )
                 if is_macos_bundle and sys.platform == "darwin":
                     subprocess.Popen(["open", "-R", str(pkg_path)])
                     result: dict[str, Any] = {
                         "ok": True,
                         "mode": "macos_reveal_installer",
                         "package": str(pkg_path),
-                        "message": "已在访达中定位已校验的 macOS 更新包，请解压后双击「双击安装_Install_PatchHub.command」完成无损升级。",
+                        "message": "已在访达中定位已校验的 macOS 更新包，请解压后双击 Install_CinePatchWorkbench.command 完成无损升级。",
                     }
                 else:
                     from scripts.upgrade_app import upgrade_from_zip

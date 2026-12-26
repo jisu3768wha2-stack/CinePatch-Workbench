@@ -257,7 +257,8 @@ namespace PatchHub.Setup
     internal static class InstallerEngine
     {
         public const string ExpectedVersion = "1.0.0";
-        public const string UninstallRegSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PatchHub";
+        public const string UninstallRegSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\CinePatchWorkbench";
+        private const string LegacyUninstallRegSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PatchHub";
         private const long MaxSingleEntryBytes = 2L * 1024L * 1024L * 1024L;
         private const long MaxTotalExtractBytes = 14L * 1024L * 1024L * 1024L;
 
@@ -282,7 +283,7 @@ namespace PatchHub.Setup
             }
 
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            return Path.Combine(localAppData, @"Programs\PatchHub");
+            return Path.Combine(localAppData, @"Programs\CinePatchWorkbench");
         }
 
         public static bool IsExistingInstallation(string dir)
@@ -292,6 +293,7 @@ namespace PatchHub.Setup
                 return false;
             }
             return File.Exists(Path.Combine(dir, "VERSION")) ||
+                   File.Exists(Path.Combine(dir, "CinePatchWorkbench.exe")) ||
                    File.Exists(Path.Combine(dir, "PatchHub.exe")) ||
                    Directory.Exists(Path.Combine(dir, "patch_hub"));
         }
@@ -319,10 +321,10 @@ namespace PatchHub.Setup
                             return 1;
                         }
 
-                        ZipArchiveEntry verEntry = archive.GetEntry("PatchHub/VERSION");
+                        ZipArchiveEntry verEntry = archive.GetEntry("CinePatchWorkbench/VERSION") ?? archive.GetEntry("PatchHub/VERSION");
                         if (verEntry == null)
                         {
-                            message = "VERIFY_FAIL: Missing PatchHub/VERSION";
+                            message = "VERIFY_FAIL: Missing CinePatchWorkbench/VERSION";
                             return 1;
                         }
                         string verText;
@@ -332,29 +334,29 @@ namespace PatchHub.Setup
                         }
                         if (!string.Equals(verText, ExpectedVersion, StringComparison.Ordinal))
                         {
-                            message = string.Format("VERIFY_FAIL: PatchHub/VERSION mismatch ({0} != {1})", verText, ExpectedVersion);
+                            message = string.Format("VERIFY_FAIL: VERSION mismatch ({0} != {1})", verText, ExpectedVersion);
                             return 1;
                         }
 
-                        ZipArchiveEntry licEntry = archive.GetEntry("PatchHub/LICENSE");
+                        ZipArchiveEntry licEntry = archive.GetEntry("CinePatchWorkbench/LICENSE") ?? archive.GetEntry("PatchHub/LICENSE");
                         if (licEntry == null || licEntry.Length < 50)
                         {
-                            message = "VERIFY_FAIL: Missing or empty PatchHub/LICENSE";
+                            message = "VERIFY_FAIL: Missing or empty LICENSE";
                             return 1;
                         }
 
-                        ZipArchiveEntry tplEntry = archive.GetEntry("PatchHub/THIRD_PARTY_LICENSES.txt");
+                        ZipArchiveEntry tplEntry = archive.GetEntry("CinePatchWorkbench/THIRD_PARTY_LICENSES.txt") ?? archive.GetEntry("PatchHub/THIRD_PARTY_LICENSES.txt");
                         if (tplEntry == null || tplEntry.Length < 50)
                         {
-                            message = "VERIFY_FAIL: Missing or empty PatchHub/THIRD_PARTY_LICENSES.txt";
+                            message = "VERIFY_FAIL: Missing or empty THIRD_PARTY_LICENSES.txt";
                             return 1;
                         }
 
-                        ZipArchiveEntry launcherEntry = archive.GetEntry("PatchHub/PatchHub.exe");
-                        ZipArchiveEntry uninstEntry = archive.GetEntry("PatchHub/Uninstall_PatchHub.exe");
+                        ZipArchiveEntry launcherEntry = archive.GetEntry("CinePatchWorkbench/CinePatchWorkbench.exe") ?? archive.GetEntry("PatchHub/PatchHub.exe");
+                        ZipArchiveEntry uninstEntry = archive.GetEntry("CinePatchWorkbench/Uninstall_CinePatchWorkbench.exe") ?? archive.GetEntry("PatchHub/Uninstall_PatchHub.exe");
                         if (launcherEntry == null || uninstEntry == null)
                         {
-                            message = "VERIFY_FAIL: Missing PatchHub.exe or Uninstall_PatchHub.exe in payload";
+                            message = "VERIFY_FAIL: Missing CinePatchWorkbench.exe or Uninstall_CinePatchWorkbench.exe in payload";
                             return 1;
                         }
 
@@ -393,7 +395,7 @@ namespace PatchHub.Setup
                         using (SliceStream slice = new SliceStream(fs, footer.ZipOffset, footer.ZipLength, true))
                         using (ZipArchive archive = new ZipArchive(slice, ZipArchiveMode.Read, true))
                         {
-                            ZipArchiveEntry lic = archive.GetEntry("PatchHub/LICENSE");
+                            ZipArchiveEntry lic = archive.GetEntry("CinePatchWorkbench/LICENSE") ?? archive.GetEntry("PatchHub/LICENSE");
                             if (lic != null)
                             {
                                 using (StreamReader sr = new StreamReader(lic.Open(), Encoding.UTF8))
@@ -402,7 +404,7 @@ namespace PatchHub.Setup
                                 }
                             }
 
-                            ZipArchiveEntry tpl = archive.GetEntry("PatchHub/THIRD_PARTY_LICENSES.txt");
+                            ZipArchiveEntry tpl = archive.GetEntry("CinePatchWorkbench/THIRD_PARTY_LICENSES.txt") ?? archive.GetEntry("PatchHub/THIRD_PARTY_LICENSES.txt");
                             if (tpl != null)
                             {
                                 if (sb.Length > 0)
@@ -427,9 +429,9 @@ namespace PatchHub.Setup
             if (sb.Length == 0)
             {
                 sb.AppendLine("影视补丁工作台 v1.0.0 — MIT Open Source License & Third-Party Component Notices");
-                sb.AppendLine("Copyright (c) 2026 PatchHub Open Source Contributors");
+                sb.AppendLine("Copyright (c) 2026 CinePatchWorkbench Open Source Contributors");
                 sb.AppendLine();
-                sb.AppendLine("1. PatchHub First-Party Code (patch_hub/, web/, scripts/, installer/): MIT License.");
+                sb.AppendLine("1. CinePatchWorkbench First-Party Code (patch_hub/, web/, scripts/, installer/): MIT License.");
                 sb.AppendLine("2. AI Models: SAM 2.1 Tiny & Base+ (Apache-2.0), OpenCV YuNet ONNX (MIT), Haar Cascade (BSD-3-Clause).");
                 sb.AppendLine("3. Standalone Browser Engine: Unmodified Mozilla Firefox ESR (MPL-2.0).");
                 sb.AppendLine("4. Standalone Media Transcoding Tools: FFmpeg / PyAV standalone binaries (BSD-3-Clause / GPLv3).");
@@ -452,7 +454,7 @@ namespace PatchHub.Setup
             if (!string.IsNullOrEmpty(rootDrive) &&
                 string.Equals(installRoot, rootDrive.TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase))
             {
-                throw new InvalidOperationException("不能直接安装到磁盘根目录，请选择子文件夹（例如 Programs\\PatchHub）。");
+                throw new InvalidOperationException("不能直接安装到磁盘根目录，请选择子文件夹（例如 Programs\\CinePatchWorkbench）。");
             }
 
             StopProcessesUnderRoot(installRoot);
@@ -588,11 +590,39 @@ namespace PatchHub.Setup
 
             RegisterUninstaller(installRoot, totalExtractedBytes);
 
-            string cnLauncherExe = Path.Combine(installRoot, "影视补丁工作台.exe");
-            string launcherExe = File.Exists(cnLauncherExe)
-                ? cnLauncherExe
-                : Path.Combine(installRoot, "PatchHub.exe");
-            string uninstallExe = Path.Combine(installRoot, "Uninstall_PatchHub.exe");
+            // Auto-bootstrap official PyTorch CUDA/CPU wheels on fresh installs (skipped if already installed)
+            string torchInit = Path.Combine(installRoot, @"engine\runtime\Lib\site-packages\torch\__init__.py");
+            string pyExe = Path.Combine(installRoot, @"engine\runtime\python.exe");
+            string torchScript = Path.Combine(installRoot, @"scripts\ensure_torch_runtime.py");
+            if (!File.Exists(torchInit) && File.Exists(pyExe) && File.Exists(torchScript))
+            {
+                if (onProgress != null)
+                {
+                    onProgress(100, 100, "正在按本机显卡自动下载并校验官方 PyTorch 加速库 (仅首次安装)...");
+                }
+                try
+                {
+                    ProcessStartInfo tpsi = new ProcessStartInfo();
+                    tpsi.FileName = pyExe;
+                    tpsi.Arguments = "-B -X utf8 \"" + torchScript + "\"";
+                    tpsi.WorkingDirectory = installRoot;
+                    tpsi.UseShellExecute = false;
+                    tpsi.CreateNoWindow = true;
+                    using (Process tproc = Process.Start(tpsi))
+                    {
+                        if (tproc != null)
+                        {
+                            tproc.WaitForExit();
+                        }
+                    }
+                }
+                catch
+                {
+                }
+            }
+
+            string launcherExe = Path.Combine(installRoot, "CinePatchWorkbench.exe");
+            string uninstallExe = Path.Combine(installRoot, "Uninstall_CinePatchWorkbench.exe");
             string iconPath = File.Exists(launcherExe)
                 ? (launcherExe + ",0")
                 : Path.Combine(installRoot, @"browser\app.ico");
@@ -666,9 +696,15 @@ namespace PatchHub.Setup
                 throw new InvalidDataException("非法压缩包路径条目: " + rawName);
             }
 
-            string rel = rawName.StartsWith("PatchHub/", StringComparison.Ordinal)
-                ? rawName.Substring("PatchHub/".Length)
-                : rawName;
+            string rel = rawName;
+            if (rel.StartsWith("CinePatchWorkbench/", StringComparison.Ordinal))
+            {
+                rel = rel.Substring("CinePatchWorkbench/".Length);
+            }
+            else if (rel.StartsWith("PatchHub/", StringComparison.Ordinal))
+            {
+                rel = rel.Substring("PatchHub/".Length);
+            }
 
             if (string.IsNullOrEmpty(rel) || rel.EndsWith("/", StringComparison.Ordinal))
             {
@@ -784,8 +820,8 @@ namespace PatchHub.Setup
                     {
                         return;
                     }
-                    string launcherPath = Path.Combine(installRoot, "PatchHub.exe");
-                    string uninstPath = Path.Combine(installRoot, "Uninstall_PatchHub.exe");
+                    string launcherPath = Path.Combine(installRoot, "CinePatchWorkbench.exe");
+                    string uninstPath = Path.Combine(installRoot, "Uninstall_CinePatchWorkbench.exe");
 
                     key.SetValue("DisplayName", "影视补丁工作台 v1.0.0", RegistryValueKind.String);
                     key.SetValue("DisplayVersion", ExpectedVersion, RegistryValueKind.String);
@@ -1019,7 +1055,7 @@ namespace PatchHub.Setup
             _chkLaunchNow.AutoSize = true;
             _chkLaunchNow.Location = new Point(382, 348);
             _chkLaunchNow.Checked = true;
-            _chkLaunchNow.Text = "安装完成后立即启动 PatchHub";
+            _chkLaunchNow.Text = "安装完成后立即启动 影视补丁工作台";
 
             // Progress Bar & Status Label
             _progressBar = new ProgressBar();
@@ -1112,10 +1148,10 @@ namespace PatchHub.Setup
                 if (dlg.ShowDialog(this) == DialogResult.OK && !string.IsNullOrEmpty(dlg.SelectedPath))
                 {
                     string selected = dlg.SelectedPath;
-                    if (!selected.EndsWith("PatchHub", StringComparison.OrdinalIgnoreCase) &&
+                    if (!selected.EndsWith("CinePatchWorkbench", StringComparison.OrdinalIgnoreCase) &&
                         !InstallerEngine.IsExistingInstallation(selected))
                     {
-                        selected = Path.Combine(selected, "PatchHub");
+                        selected = Path.Combine(selected, "CinePatchWorkbench");
                     }
                     _txtInstallPath.Text = selected;
                 }
@@ -1218,7 +1254,7 @@ namespace PatchHub.Setup
                     MessageBox.Show(
                         this,
                         string.Format("安装过程中发生错误：\r\n{0}", ex.Message),
-                        "PatchHub 安装错误",
+                        "影视补丁工作台 安装错误",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error
                     );

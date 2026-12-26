@@ -19,12 +19,12 @@ elif [ -x "$PATCHHUB_DIR/engine/runtime/bin/python3" ]; then
 elif command -v python3 >/dev/null 2>&1; then
     PY_BIN="$(command -v python3)"
 else
-    echo "[PatchHub v2.1.0] 未找到 python3，请先运行 ./安装与启动_macOS.command" >&2
+    echo "[CinePatchWorkbench v1.0.0] 未找到 python3，请先运行 ./安装与启动_macOS.command" >&2
     exit 1
 fi
 
 if [ $# -eq 0 ]; then
-    echo "[PatchHub v2.1.0] Launching Desktop Workbench (zero-bloat app window)..."
+    echo "[CinePatchWorkbench v1.0.0] Launching Desktop Workbench (zero-bloat app window)..."
     exec "$PY_BIN" -B -X utf8 "$PATCHHUB_DIR/scripts/run_cli.py" app --port 19880
 fi
 

@@ -1,17 +1,21 @@
-"""Master dual-OS native installer builder for PatchHub v2.1.0.
+"""Master dual-OS native installer builder for CinePatchWorkbench (影视补丁工作台 v1.0.0).
 
 Performs mandatory license/SBOM compliance & secret/privacy pre-flight checks, compiles
-MIT-licensed first-party Windows x64 executables (`PatchHub.exe`, `Uninstall_PatchHub.exe`,
-`PatchHubSetupStub.exe`), generates a genuine Apple `.icns` icon from `browser/app.ico`,
-and produces verified release deliverables in `dist/`:
+MIT-licensed first-party Windows x64 executables (`CinePatchWorkbench.exe`,
+`Uninstall_CinePatchWorkbench.exe`, `CinePatchWorkbenchSetupStub.exe`), generates a genuine
+Apple `.icns` icon (`CinePatchWorkbench.icns`), and produces 3 clean single-file GitHub
+Release deliverables + `SHA256SUMS.txt` in `dist/`:
 
-  1. `dist/PatchHub_v2.1.0_Setup_Windows_x64.exe`
-     (Native x64 WinForms Setup & Lossless Upgrade Wizard + zero-copy SliceStream ZIP64
-      payload + 32-byte `PHUB2100` footer, self-verified via `/VERIFY`)
-  2. `dist/PatchHub_v2.1.0_macOS_AppleSilicon_Installer.zip`
-     (Complete `PatchHub.app` bundle + `双击安装_Install_PatchHub.command` +
-      `卸载_Uninstall_PatchHub.command` + licenses & user guide, zero Windows binaries)
-  3. `dist/SHA256SUMS.txt`
+  1. `dist/CinePatchWorkbench_v1.0.0_Setup_Windows_x64.exe`
+     (Single-file <1 GiB Native x64 WinForms Setup & Lossless Upgrade Wizard + zero-copy
+      SliceStream ZIP64 payload + 32-byte `PHUB2100` footer + auto PyTorch runtime bootstrapper,
+      self-verified via `/VERIFY`)
+  2. `dist/CinePatchWorkbench_v1.0.0_macOS_AppleSilicon.zip`
+     (Complete `CinePatchWorkbench.app` bundle + `Install_CinePatchWorkbench.command` +
+      `Uninstall_CinePatchWorkbench.command` + licenses & user guide, zero Windows binaries)
+  3. `dist/CinePatchWorkbench_v1.0.0_Update.zip`
+     (Lightweight <10 MB in-place update package for remote one-click upgrades)
+  4. `dist/SHA256SUMS.txt`
 """
 
 from __future__ import annotations
@@ -69,6 +73,7 @@ CORE_MANIFEST_RELPATHS = (
     "scripts/run_cli.py",
     "scripts/upgrade_app.py",
     "scripts/audit_compliance.py",
+    "scripts/ensure_torch_runtime.py",
     "scripts/pack_release.py",
     "models/face_detection_yunet_2023mar.onnx",
 )
@@ -78,8 +83,8 @@ UNIX_LF_SCRIPTS = (
     "安装与启动_macOS.command",
     "scripts/patchhub.sh",
     "installer/macos/build_macos_app.sh",
-    "installer/macos/双击安装_Install_PatchHub.command",
-    "installer/macos/卸载_Uninstall_PatchHub.command",
+    "installer/macos/Install_CinePatchWorkbench.command",
+    "installer/macos/Uninstall_CinePatchWorkbench.command",
 )
 
 
@@ -169,7 +174,7 @@ def normalize_unix_scripts_on_disk(root: Path = PATCHHUB_ROOT) -> None:
 def build_macos_icns(root: Path = PATCHHUB_ROOT) -> dict[str, Any]:
     """Render genuine Apple `.icns` (`ic07` 128..`ic10` 1024 PNG) from brand master or `browser/app.ico`."""
     brand_icns = root / "assets" / "brand" / "app_icon.icns"
-    icns_path = root / "installer" / "macos" / "PatchHub.icns"
+    icns_path = root / "installer" / "macos" / "CinePatchWorkbench.icns"
     icns_path.parent.mkdir(parents=True, exist_ok=True)
     if brand_icns.is_file():
         icns_bytes = brand_icns.read_bytes()
@@ -213,7 +218,7 @@ def build_macos_icns(root: Path = PATCHHUB_ROOT) -> dict[str, Any]:
     # Self-verify big-endian ICNS structure
     magic, recorded_len = struct.unpack(">4sI", icns_bytes[:8])
     if magic != b"icns" or recorded_len != len(icns_bytes):
-        raise RuntimeError("Generated PatchHub.icns failed header verification")
+        raise RuntimeError("Generated CinePatchWorkbench.icns failed header verification")
 
     return {
         "icns_path": str(icns_path),
@@ -229,9 +234,9 @@ def compile_windows_executables(root: Path = PATCHHUB_ROOT) -> dict[str, Any]:
     bin_dir.mkdir(parents=True, exist_ok=True)
     ico_path = root / "browser" / "app.ico"
 
-    launcher_out = root / "PatchHub.exe"
-    uninstall_out = bin_dir / "Uninstall_PatchHub.exe"
-    setup_stub_out = bin_dir / "PatchHubSetupStub.exe"
+    launcher_out = root / "CinePatchWorkbench.exe"
+    uninstall_out = bin_dir / "Uninstall_CinePatchWorkbench.exe"
+    setup_stub_out = bin_dir / "CinePatchWorkbenchSetupStub.exe"
 
     if os.name != "nt":
         for req in (launcher_out, uninstall_out, setup_stub_out):
@@ -363,7 +368,7 @@ def run_preflight_audits(root: Path = PATCHHUB_ROOT) -> dict[str, Any]:
     }
 
 
-def generate_release_manifest_bytes(root: Path = PATCHHUB_ROOT, version: str = "2.1.0") -> bytes:
+def generate_release_manifest_bytes(root: Path = PATCHHUB_ROOT, version: str = "1.0.0") -> bytes:
     """Build deterministic in-memory `RELEASE_MANIFEST.json` covering shared core files."""
     files_map: dict[str, str] = {}
     for rel in CORE_MANIFEST_RELPATHS:
@@ -371,7 +376,7 @@ def generate_release_manifest_bytes(root: Path = PATCHHUB_ROOT, version: str = "
         if p.is_file():
             files_map[rel] = sha256_file(p)
     payload = {
-        "product": "PatchHub",
+        "product": "CinePatchWorkbench",
         "version": version,
         "license": "MIT",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -397,16 +402,27 @@ def _make_zip_info(
     return zi
 
 
+def _is_heavy_torch_runtime_path(rel_arc: str) -> bool:
+    """Return True for PyTorch/Torchvision wheels (~1.86 GB CUDA DLLs) auto-bootstrapped on fresh Windows installs."""
+    prefix = "engine/runtime/Lib/site-packages/"
+    if not rel_arc.startswith(prefix):
+        return False
+    top = rel_arc[len(prefix) :].split("/", 1)[0].lower()
+    return top in {"torch", "torchgen", "functorch", "torchvision"} or top.startswith(
+        ("torch-", "torchvision-", "nvidia_")
+    )
+
+
 def build_windows_setup_exe(
     root: Path,
     version: str,
     manifest_bytes: bytes,
     out_exe: Path,
 ) -> dict[str, Any]:
-    """Assemble `PatchHub_v2.1.0_Setup_Windows_x64.exe` and immediately self-verify via `/VERIFY`."""
-    stub_path = root / "installer" / "windows" / "bin" / "PatchHubSetupStub.exe"
-    uninst_path = root / "installer" / "windows" / "bin" / "Uninstall_PatchHub.exe"
-    launcher_path = root / "PatchHub.exe"
+    """Assemble single-file `<1 GiB` `CinePatchWorkbench_vX.Y.Z_Setup_Windows_x64.exe` and `/VERIFY`."""
+    stub_path = root / "installer" / "windows" / "bin" / "CinePatchWorkbenchSetupStub.exe"
+    uninst_path = root / "installer" / "windows" / "bin" / "Uninstall_CinePatchWorkbench.exe"
+    launcher_path = root / "CinePatchWorkbench.exe"
 
     for p in (stub_path, uninst_path, launcher_path):
         if not p.is_file():
@@ -416,27 +432,24 @@ def build_windows_setup_exe(
     if secret_hits:
         raise RuntimeError(f"Secret scan failed on Windows entries: {secret_hits}")
 
-    # Exclude developer's local `config/settings.json` so installer creates fresh `settings.json`
-    # from `settings.example.json` on clean installs and never overwrites user settings on upgrades.
     filtered_entries: list[tuple[Path, str]] = []
     seen_arcs: set[str] = set()
     for src, rel_arc in entries:
-        if rel_arc in {"config/settings.json", "RELEASE_MANIFEST.json"}:
+        if rel_arc in {"config/settings.json", "RELEASE_MANIFEST.json", "PatchHub.exe", "Uninstall_PatchHub.exe", "影视补丁工作台.exe"}:
             continue
         if rel_arc == "engine/models" or rel_arc.startswith("engine/models/"):
+            continue
+        if _is_heavy_torch_runtime_path(rel_arc):
             continue
         filtered_entries.append((src, rel_arc))
         seen_arcs.add(rel_arc)
 
-    if "PatchHub.exe" not in seen_arcs:
-        filtered_entries.append((launcher_path, "PatchHub.exe"))
-        seen_arcs.add("PatchHub.exe")
-    if "影视补丁工作台.exe" not in seen_arcs:
-        filtered_entries.append((launcher_path, "影视补丁工作台.exe"))
-        seen_arcs.add("影视补丁工作台.exe")
-    if "Uninstall_PatchHub.exe" not in seen_arcs:
-        filtered_entries.append((uninst_path, "Uninstall_PatchHub.exe"))
-        seen_arcs.add("Uninstall_PatchHub.exe")
+    if "CinePatchWorkbench.exe" not in seen_arcs:
+        filtered_entries.append((launcher_path, "CinePatchWorkbench.exe"))
+        seen_arcs.add("CinePatchWorkbench.exe")
+    if "Uninstall_CinePatchWorkbench.exe" not in seen_arcs:
+        filtered_entries.append((uninst_path, "Uninstall_CinePatchWorkbench.exe"))
+        seen_arcs.add("Uninstall_CinePatchWorkbench.exe")
 
     out_exe.parent.mkdir(parents=True, exist_ok=True)
     tmp_exe = out_exe.with_name(f".tmp_{out_exe.name}")
@@ -455,11 +468,11 @@ def build_windows_setup_exe(
                 slice_writer,
                 mode="w",
                 compression=zipfile.ZIP_DEFLATED,
-                compresslevel=1,
+                compresslevel=6,
                 allowZip64=True,
             ) as zf:
                 for src, rel_arc in filtered_entries:
-                    arcname = f"PatchHub/{rel_arc}"
+                    arcname = f"CinePatchWorkbench/{rel_arc}"
                     if rel_arc.lower().endswith(pack_release.UNIX_EXEC_SUFFIXES):
                         raw = src.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
                         zi = _make_zip_info(arcname, mtime_ts=src.stat().st_mtime, unix_mode=0o755)
@@ -467,7 +480,7 @@ def build_windows_setup_exe(
                     else:
                         zf.write(src, arcname)
 
-                zi_mf = _make_zip_info("PatchHub/RELEASE_MANIFEST.json", unix_mode=0o644)
+                zi_mf = _make_zip_info("CinePatchWorkbench/RELEASE_MANIFEST.json", unix_mode=0o644)
                 zf.writestr(zi_mf, manifest_bytes)
 
             raw_fp.flush()
@@ -531,11 +544,11 @@ def _render_macos_info_plist(version: str) -> bytes:
 <plist version="1.0">
 <dict>
   <key>CFBundleName</key>
-  <string>PatchHub</string>
+  <string>CinePatchWorkbench</string>
   <key>CFBundleDisplayName</key>
   <string>影视补丁工作台 v{version}</string>
   <key>CFBundleIdentifier</key>
-  <string>local.patchhub.workbench</string>
+  <string>local.cinepatch.workbench</string>
   <key>CFBundleVersion</key>
   <string>{version}</string>
   <key>CFBundleShortVersionString</key>
@@ -543,9 +556,9 @@ def _render_macos_info_plist(version: str) -> bytes:
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleExecutable</key>
-  <string>PatchHubLauncher</string>
+  <string>CinePatchWorkbenchLauncher</string>
   <key>CFBundleIconFile</key>
-  <string>PatchHub.icns</string>
+  <string>CinePatchWorkbench.icns</string>
   <key>LSMinimumSystemVersion</key>
   <string>14.0</string>
   <key>LSArchitecturePriority</key>
@@ -605,10 +618,10 @@ def build_macos_installer_zip(
     manifest_bytes: bytes,
     out_zip: Path,
 ) -> dict[str, Any]:
-    """Assemble `PatchHub_v2.1.0_macOS_AppleSilicon_Installer.zip` with complete `PatchHub.app`."""
-    icns_path = root / "installer" / "macos" / "PatchHub.icns"
-    install_cmd = root / "installer" / "macos" / "双击安装_Install_PatchHub.command"
-    uninstall_cmd = root / "installer" / "macos" / "卸载_Uninstall_PatchHub.command"
+    """Assemble `CinePatchWorkbench_v1.0.0_macOS_AppleSilicon.zip` with complete `CinePatchWorkbench.app`."""
+    icns_path = root / "installer" / "macos" / "CinePatchWorkbench.icns"
+    install_cmd = root / "installer" / "macos" / "Install_CinePatchWorkbench.command"
+    uninstall_cmd = root / "installer" / "macos" / "Uninstall_CinePatchWorkbench.command"
     license_path = root / "LICENSE"
     tpl_path = root / "THIRD_PARTY_LICENSES.txt"
     guide_path = root / "使用说明书_快速上手与云端指南.md"
@@ -626,7 +639,7 @@ def build_macos_installer_zip(
     if tmp_zip.exists():
         tmp_zip.unlink()
 
-    app_prefix = "PatchHub.app/Contents/Resources/app"
+    app_prefix = "CinePatchWorkbench.app/Contents/Resources/app"
 
     try:
         with zipfile.ZipFile(
@@ -636,25 +649,23 @@ def build_macos_installer_zip(
             compresslevel=4,
             allowZip64=True,
         ) as zf:
-            # 1. Bundle metadata, .icns icon, and executable Mach-O/bash launcher
             zf.writestr(
-                _make_zip_info("PatchHub.app/Contents/Info.plist", unix_mode=0o644),
+                _make_zip_info("CinePatchWorkbench.app/Contents/Info.plist", unix_mode=0o644),
                 _render_macos_info_plist(version),
             )
             zf.writestr(
                 _make_zip_info(
-                    "PatchHub.app/Contents/Resources/PatchHub.icns",
+                    "CinePatchWorkbench.app/Contents/Resources/CinePatchWorkbench.icns",
                     mtime_ts=icns_path.stat().st_mtime,
                     unix_mode=0o644,
                 ),
                 icns_path.read_bytes(),
             )
             zf.writestr(
-                _make_zip_info("PatchHub.app/Contents/MacOS/PatchHubLauncher", unix_mode=0o755),
+                _make_zip_info("CinePatchWorkbench.app/Contents/MacOS/CinePatchWorkbenchLauncher", unix_mode=0o755),
                 _render_macos_bundle_launcher(),
             )
 
-            # 2. Clean platform-independent app payload under PatchHub.app/Contents/Resources/app/
             for src, rel_arc in entries:
                 if rel_arc in {"config/settings.json", "RELEASE_MANIFEST.json"}:
                     continue
@@ -681,10 +692,9 @@ def build_macos_installer_zip(
                 manifest_bytes,
             )
 
-            # 3. Top-level one-click installer/uninstaller commands + compliance & user docs
             for cmd_src, top_name in (
-                (install_cmd, "双击安装_Install_PatchHub.command"),
-                (uninstall_cmd, "卸载_Uninstall_PatchHub.command"),
+                (install_cmd, "Install_CinePatchWorkbench.command"),
+                (uninstall_cmd, "Uninstall_CinePatchWorkbench.command"),
             ):
                 cmd_lf = cmd_src.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
                 zf.writestr(
@@ -702,7 +712,6 @@ def build_macos_installer_zip(
                     doc_src.read_bytes(),
                 )
 
-        # Mandatory CRC-32, Unix mode, LF, and zero-Windows-binary verification
         with zipfile.ZipFile(tmp_zip, mode="r") as zf_check:
             bad = zf_check.testzip()
             if bad is not None:
@@ -714,9 +723,9 @@ def build_macos_installer_zip(
                 raise RuntimeError(f"Windows binaries found inside macOS installer zip: {win_leaks}")
 
             required_entries = (
-                "PatchHub.app/Contents/Info.plist",
-                "PatchHub.app/Contents/Resources/PatchHub.icns",
-                "PatchHub.app/Contents/MacOS/PatchHubLauncher",
+                "CinePatchWorkbench.app/Contents/Info.plist",
+                "CinePatchWorkbench.app/Contents/Resources/CinePatchWorkbench.icns",
+                "CinePatchWorkbench.app/Contents/MacOS/CinePatchWorkbenchLauncher",
                 f"{app_prefix}/VERSION",
                 f"{app_prefix}/LICENSE",
                 f"{app_prefix}/THIRD_PARTY_LICENSES.txt",
@@ -724,8 +733,8 @@ def build_macos_installer_zip(
                 f"{app_prefix}/RELEASE_MANIFEST.json",
                 f"{app_prefix}/browser/ext/flow-ext.xpi",
                 f"{app_prefix}/browser/macos-kit/mozilla.cfg",
-                "双击安装_Install_PatchHub.command",
-                "卸载_Uninstall_PatchHub.command",
+                "Install_CinePatchWorkbench.command",
+                "Uninstall_CinePatchWorkbench.command",
                 "LICENSE",
                 "THIRD_PARTY_LICENSES.txt",
                 "使用说明书_快速上手与云端指南.md",
@@ -735,9 +744,9 @@ def build_macos_installer_zip(
                 raise RuntimeError(f"macOS installer zip missing required entries: {missing}")
 
             for exec_entry in (
-                "PatchHub.app/Contents/MacOS/PatchHubLauncher",
-                "双击安装_Install_PatchHub.command",
-                "卸载_Uninstall_PatchHub.command",
+                "CinePatchWorkbench.app/Contents/MacOS/CinePatchWorkbenchLauncher",
+                "Install_CinePatchWorkbench.command",
+                "Uninstall_CinePatchWorkbench.command",
             ):
                 zi_exec = zf_check.getinfo(exec_entry)
                 mode_bits = (zi_exec.external_attr >> 16) & 0o777
@@ -773,9 +782,9 @@ def build_windows_portable_zip(
     manifest_bytes: bytes,
     out_zip: Path,
 ) -> dict[str, Any]:
-    """Assemble standalone Windows x64 portable ZIP (`影视补丁工作台_v1.0.0_Windows_x64_绿色免安装版.zip`)."""
-    launcher_path = root / "PatchHub.exe"
-    uninst_path = root / "installer" / "windows" / "bin" / "Uninstall_PatchHub.exe"
+    """Assemble standalone Windows x64 portable ZIP (`CinePatchWorkbench_vX.Y.Z_Windows_x64_Portable.zip`)."""
+    launcher_path = root / "CinePatchWorkbench.exe"
+    uninst_path = root / "installer" / "windows" / "bin" / "Uninstall_CinePatchWorkbench.exe"
     if not launcher_path.is_file():
         raise FileNotFoundError(f"Compiled launcher missing: {launcher_path}")
 
@@ -786,29 +795,26 @@ def build_windows_portable_zip(
     filtered_entries: list[tuple[Path, str]] = []
     seen_arcs: set[str] = set()
     for src, rel_arc in entries:
-        if rel_arc in {"config/settings.json", "RELEASE_MANIFEST.json"}:
+        if rel_arc in {"config/settings.json", "RELEASE_MANIFEST.json", "PatchHub.exe", "Uninstall_PatchHub.exe", "影视补丁工作台.exe"}:
             continue
         if rel_arc == "engine/models" or rel_arc.startswith("engine/models/"):
             continue
         filtered_entries.append((src, rel_arc))
         seen_arcs.add(rel_arc)
 
-    if "PatchHub.exe" not in seen_arcs:
-        filtered_entries.append((launcher_path, "PatchHub.exe"))
-        seen_arcs.add("PatchHub.exe")
-    if "影视补丁工作台.exe" not in seen_arcs:
-        filtered_entries.append((launcher_path, "影视补丁工作台.exe"))
-        seen_arcs.add("影视补丁工作台.exe")
-    if uninst_path.is_file() and "Uninstall_PatchHub.exe" not in seen_arcs:
-        filtered_entries.append((uninst_path, "Uninstall_PatchHub.exe"))
-        seen_arcs.add("Uninstall_PatchHub.exe")
+    if "CinePatchWorkbench.exe" not in seen_arcs:
+        filtered_entries.append((launcher_path, "CinePatchWorkbench.exe"))
+        seen_arcs.add("CinePatchWorkbench.exe")
+    if uninst_path.is_file() and "Uninstall_CinePatchWorkbench.exe" not in seen_arcs:
+        filtered_entries.append((uninst_path, "Uninstall_CinePatchWorkbench.exe"))
+        seen_arcs.add("Uninstall_CinePatchWorkbench.exe")
 
     out_zip.parent.mkdir(parents=True, exist_ok=True)
     tmp_zip = out_zip.with_name(f".tmp_{out_zip.name}")
     if tmp_zip.exists():
         tmp_zip.unlink()
 
-    top_dir = f"影视补丁工作台_v{version}"
+    top_dir = f"CinePatchWorkbench_v{version}"
     try:
         with zipfile.ZipFile(
             tmp_zip,
@@ -883,15 +889,12 @@ def build_lightweight_update_zip(
         filtered.append((src, rel_arc))
         seen_arcs.add(rel_arc)
 
-    launcher_path = root / "PatchHub.exe"
-    uninst_path = root / "installer" / "windows" / "bin" / "Uninstall_PatchHub.exe"
-    if launcher_path.is_file():
-        if "PatchHub.exe" not in seen_arcs:
-            filtered.append((launcher_path, "PatchHub.exe"))
-        if "影视补丁工作台.exe" not in seen_arcs:
-            filtered.append((launcher_path, "影视补丁工作台.exe"))
-    if uninst_path.is_file() and "Uninstall_PatchHub.exe" not in seen_arcs:
-        filtered.append((uninst_path, "Uninstall_PatchHub.exe"))
+    launcher_path = root / "CinePatchWorkbench.exe"
+    uninst_path = root / "installer" / "windows" / "bin" / "Uninstall_CinePatchWorkbench.exe"
+    if launcher_path.is_file() and "CinePatchWorkbench.exe" not in seen_arcs:
+        filtered.append((launcher_path, "CinePatchWorkbench.exe"))
+    if uninst_path.is_file() and "Uninstall_CinePatchWorkbench.exe" not in seen_arcs:
+        filtered.append((uninst_path, "Uninstall_CinePatchWorkbench.exe"))
 
     out_zip.parent.mkdir(parents=True, exist_ok=True)
     tmp_zip = out_zip.with_name(f".tmp_{out_zip.name}")
@@ -907,14 +910,16 @@ def build_lightweight_update_zip(
             allowZip64=True,
         ) as zf:
             for src, rel_arc in filtered:
-                arcname = f"PatchHub/{rel_arc}"
+                if rel_arc in {"PatchHub.exe", "Uninstall_PatchHub.exe", "影视补丁工作台.exe"}:
+                    continue
+                arcname = f"CinePatchWorkbench/{rel_arc}"
                 if rel_arc.lower().endswith(pack_release.UNIX_EXEC_SUFFIXES):
                     raw = src.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
                     zi = _make_zip_info(arcname, mtime_ts=src.stat().st_mtime, unix_mode=0o755)
                     zf.writestr(zi, raw)
                 else:
                     zf.write(src, arcname)
-            zf.writestr(_make_zip_info("PatchHub/RELEASE_MANIFEST.json", unix_mode=0o644), manifest_bytes)
+            zf.writestr(_make_zip_info("CinePatchWorkbench/RELEASE_MANIFEST.json", unix_mode=0o644), manifest_bytes)
 
         with zipfile.ZipFile(tmp_zip, mode="r") as zf_check:
             bad = zf_check.testzip()
@@ -945,9 +950,18 @@ def cleanup_legacy_dist_and_write_sha256sums(
 ) -> Path:
     """Remove outdated release archives and write `dist/SHA256SUMS.txt`."""
     keep_names = {p.name for p, _ in deliverables}
-    for pattern in ("PatchHub_v*.zip", "PatchHub_v*.exe", "影视补丁工作台_v*.zip", "影视补丁工作台_v*.exe"):
+    for pattern in (
+        "PatchHub_v*.zip",
+        "PatchHub_v*.exe",
+        "影视补丁工作台_v*.zip",
+        "影视补丁工作台_v*.exe",
+        "CinePatch_Workbench_v*",
+        "CinePatchWorkbench_v*.zip",
+        "CinePatchWorkbench_v*.exe",
+        "Join_Windows_Setup.cmd",
+    ):
         for old_file in sorted(dist_dir.glob(pattern)):
-            if old_file.name not in keep_names:
+            if old_file.is_file() and old_file.name not in keep_names:
                 old_file.unlink(missing_ok=True)
 
     sums_path = dist_dir / "SHA256SUMS.txt"
@@ -957,11 +971,13 @@ def cleanup_legacy_dist_and_write_sha256sums(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build & verify PatchHub v2.1.0 native Windows & macOS installers.")
+    parser = argparse.ArgumentParser(
+        description="Build & verify CinePatchWorkbench (影视补丁工作台) native Windows & macOS single-file installers."
+    )
     parser.add_argument(
         "--compile-only",
         action="store_true",
-        help="Only normalize Unix LF scripts, build PatchHub.icns, and compile Windows C# executables.",
+        help="Only normalize Unix LF scripts, build CinePatchWorkbench.icns, and compile Windows C# executables.",
     )
     parser.add_argument(
         "--verify-only",
@@ -1012,13 +1028,11 @@ def main() -> int:
     (PATCHHUB_ROOT / "RELEASE_MANIFEST.json").write_bytes(manifest_bytes)
 
     dist_dir = PATCHHUB_ROOT / "dist"
-    win_out = dist_dir / f"影视补丁工作台_v{version}_Setup_Windows_x64.exe"
-    win_zip_out = dist_dir / f"影视补丁工作台_v{version}_Windows_x64_绿色免安装版.zip"
-    mac_out = dist_dir / f"影视补丁工作台_v{version}_macOS_AppleSilicon_Installer.zip"
-    upd_zip_out = dist_dir / f"影视补丁工作台_v{version}_轻量更新包.zip"
+    win_out = dist_dir / f"CinePatchWorkbench_v{version}_Setup_Windows_x64.exe"
+    mac_out = dist_dir / f"CinePatchWorkbench_v{version}_macOS_AppleSilicon.zip"
+    upd_zip_out = dist_dir / f"CinePatchWorkbench_v{version}_Update.zip"
 
     win_pkg = build_windows_setup_exe(PATCHHUB_ROOT, version, manifest_bytes, win_out)
-    win_zip_pkg = build_windows_portable_zip(PATCHHUB_ROOT, version, manifest_bytes, win_zip_out)
     mac_pkg = build_macos_installer_zip(PATCHHUB_ROOT, version, manifest_bytes, mac_out)
     upd_zip_pkg = build_lightweight_update_zip(PATCHHUB_ROOT, version, manifest_bytes, upd_zip_out)
 
@@ -1026,7 +1040,6 @@ def main() -> int:
         dist_dir,
         [
             (win_out, str(win_pkg["sha256"])),
-            (win_zip_out, str(win_zip_pkg["sha256"])),
             (mac_out, str(mac_pkg["sha256"])),
             (upd_zip_out, str(upd_zip_pkg["sha256"])),
         ],
@@ -1036,7 +1049,6 @@ def main() -> int:
         "ok": True,
         "version": version,
         "audit": audit_report,
-        "windows_portable_zip": win_zip_pkg,
         "lightweight_update_zip": upd_zip_pkg,
         "icns": icns_report,
         "windows_binaries": win_bins_report,

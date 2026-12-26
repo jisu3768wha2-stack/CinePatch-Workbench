@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# PatchHub v2.1.0 — macOS (Apple Silicon M1-M4 / Sonoma 14, Sequoia 15 & Tahoe 26) One-Click Setup & Launcher
+# CinePatchWorkbench (影视补丁工作台 v1.0.0) — macOS (Apple Silicon M1-M4 / Sonoma 14, Sequoia 15 & Tahoe 26) One-Click Setup & Launcher
 export PYTORCH_ENABLE_MPS_FALLBACK=1
 export PYTHONUTF8=1
 export PYTHONDONTWRITEBYTECODE=1
@@ -9,7 +9,7 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:${PATH:-}"
 
 PATCHHUB_DIR="$(cd "$(dirname "$0")" && pwd)"
 echo "=========================================================="
-echo "  PatchHub v2.1.0 · macOS Apple Silicon 一键安装与启动"
+echo "  影视补丁工作台 v1.0.0 (CinePatchWorkbench) · macOS 一键安装与启动"
 echo "=========================================================="
 
 # 1. Check Homebrew tools (python3, ffmpeg, node)
@@ -27,7 +27,7 @@ else
   echo "[1/4] 基础工具已就绪: $(python3 --version) | node $(node --version) | ffmpeg OK"
 fi
 
-# 2. Create native ARM64 .venv & install MPS-enabled PyTorch + PatchHub dependencies
+# 2. Create native ARM64 .venv & install MPS-enabled PyTorch + CinePatchWorkbench dependencies
 if [ ! -x "$PATCHHUB_DIR/.venv/bin/python3" ]; then
   echo "[2/4] 首次运行：正在创建原生 ARM64 .venv 并安装依赖（含 MPS GPU 加速）..."
   python3 "$PATCHHUB_DIR/scripts/setup_deps.py" --mode venv --venv-dir "$PATCHHUB_DIR/.venv"
@@ -35,7 +35,7 @@ else
   echo "[2/4] 检测到已有 .venv，跳过重复安装。"
 fi
 
-# 3. Provision native macOS Firefox ESR with slimmed v2.1.0 Huohu Multi-Account kit
+# 3. Provision native macOS Firefox ESR with slimmed v2.1.2 Huohu Multi-Account kit
 APP_DEST="$PATCHHUB_DIR/browser/Firefox.app"
 RES_DEST="$APP_DEST/Contents/Resources"
 KIT_DIR="$PATCHHUB_DIR/browser/macos-kit"
@@ -80,7 +80,7 @@ if [ ! -f "$PATCHHUB_DIR/config/settings.json" ] && [ -f "$PATCHHUB_DIR/config/s
   cp -f "$PATCHHUB_DIR/config/settings.example.json" "$PATCHHUB_DIR/config/settings.json"
 fi
 
-# 4. Run doctor check & launch PatchHub v2.1.0 Desktop App Window
-echo "[4/4] 运行环境自检并启动 PatchHub v2.1.0 桌面工作台..."
+# 4. Run doctor check & launch CinePatchWorkbench v1.0.0 Desktop App Window
+echo "[4/4] 运行环境自检并启动 影视补丁工作台 v1.0.0 (CinePatchWorkbench)..."
 "$PATCHHUB_DIR/.venv/bin/python3" -B -X utf8 "$PATCHHUB_DIR/scripts/run_cli.py" doctor || true
 exec "$PATCHHUB_DIR/.venv/bin/python3" -B -X utf8 "$PATCHHUB_DIR/scripts/run_cli.py" app --port 19880

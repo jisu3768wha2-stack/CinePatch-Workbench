@@ -48,7 +48,11 @@ def _validate_archive_entry(info: zipfile.ZipInfo, target_root_resolved: Path) -
     if info.is_dir():
         return None
 
-    rel = raw_name.split("/", 1)[1] if raw_name.startswith("PatchHub/") else raw_name
+    rel = raw_name
+    for prefix in ("CinePatchWorkbench/", "PatchHub/"):
+        if rel.startswith(prefix):
+            rel = rel[len(prefix) :]
+            break
     if not rel or rel.endswith("/"):
         return None
     if rel.startswith("/") or ":" in rel:
@@ -99,8 +103,10 @@ def _parse_release_manifest(raw_bytes: bytes) -> dict[str, str]:
         if not isinstance(raw_sha, str) or len(raw_sha.strip()) != 64:
             raise ValueError(f"Invalid SHA-256 digest for {raw_rel!r} in RELEASE_MANIFEST.json")
         rel = raw_rel.strip().replace("\\", "/")
-        if rel.startswith("PatchHub/"):
-            rel = rel.split("/", 1)[1]
+        for prefix in ("CinePatchWorkbench/", "PatchHub/"):
+            if rel.startswith(prefix):
+                rel = rel[len(prefix) :]
+                break
         if not rel or rel.startswith("/") or ":" in rel or ".." in Path(rel).parts:
             raise ValueError(f"Unsafe path in RELEASE_MANIFEST.json: {raw_rel!r}")
         digest = raw_sha.strip().lower()
@@ -271,7 +277,7 @@ def upgrade_from_zip(zip_path: Path, target_root: Path = PATCHHUB_ROOT, *, dry_r
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Upgrade PatchHub in place from a release zip.")
-    parser.add_argument("zip_path", help="Path to PatchHub_v*.zip")
+    parser.add_argument("zip_path", help="Path to CinePatchWorkbench_v*_Update.zip")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     import json

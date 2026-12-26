@@ -23,7 +23,8 @@ namespace PatchHub.Uninstaller
 {
     internal static class Program
     {
-        private const string UninstallRegSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PatchHub";
+        private const string UninstallRegSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\CinePatchWorkbench";
+        private const string LegacyUninstallRegSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PatchHub";
 
         private static readonly string[] ProgramDirectories = new string[]
         {
@@ -45,6 +46,7 @@ namespace PatchHub.Uninstaller
 
         private static readonly string[] RootProgramFiles = new string[]
         {
+            "CinePatchWorkbench.exe",
             "PatchHub.exe",
             "影视补丁工作台.exe",
             "VERSION",
@@ -112,8 +114,8 @@ namespace PatchHub.Uninstaller
                 if (!silent)
                 {
                     MessageBox.Show(
-                        string.Format("安全保护已拦截：目录不像是有效的 PatchHub 安装目录：\r\n{0}", appRoot),
-                        "PatchHub 卸载保护",
+                        string.Format("安全保护已拦截：目录不像是有效的 影视补丁工作台 安装目录：\r\n{0}", appRoot),
+                        "影视补丁工作台 卸载保护",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning
                     );
@@ -183,6 +185,8 @@ namespace PatchHub.Uninstaller
             }
 
             bool hasMarker =
+                File.Exists(Path.Combine(appRoot, "CinePatchWorkbench.exe")) ||
+                File.Exists(Path.Combine(appRoot, "Uninstall_CinePatchWorkbench.exe")) ||
                 File.Exists(Path.Combine(appRoot, "PatchHub.exe")) ||
                 File.Exists(Path.Combine(appRoot, "Uninstall_PatchHub.exe")) ||
                 File.Exists(Path.Combine(appRoot, "VERSION")) ||
@@ -308,6 +312,7 @@ namespace PatchHub.Uninstaller
             try
             {
                 Registry.CurrentUser.DeleteSubKeyTree(UninstallRegSubKey, false);
+                Registry.CurrentUser.DeleteSubKeyTree(LegacyUninstallRegSubKey, false);
             }
             catch
             {
@@ -418,7 +423,11 @@ namespace PatchHub.Uninstaller
         {
             try
             {
-                string targetUninstallInRoot = Path.Combine(appRoot, "Uninstall_PatchHub.exe");
+                string targetUninstallInRoot = Path.Combine(appRoot, "Uninstall_CinePatchWorkbench.exe");
+                if (!File.Exists(targetUninstallInRoot))
+                {
+                    targetUninstallInRoot = Path.Combine(appRoot, "Uninstall_PatchHub.exe");
+                }
                 bool selfInRoot = !string.IsNullOrEmpty(selfExe) &&
                     selfExe.StartsWith(appRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 

@@ -1,9 +1,9 @@
-PatchHub v2.1.0 — Third-Party Software, AI Models, Trademark & License Notices
-==============================================================================
+CinePatchWorkbench (影视补丁工作台) v1.0.0 — Third-Party Software, AI Models, Trademark & License Notices
+=========================================================================================================
 
-PatchHub v2.1.0 is an open-source cross-platform video local-patch generation,
+CinePatchWorkbench (影视补丁工作台) v1.0.0 is an open-source cross-platform video local-patch generation,
 10-bit color-locked compositing, and multi-account browser orchestration suite.
-All PatchHub first-party code (`patch_hub/`, `core/`, `web/`, `scripts/`,
+All CinePatchWorkbench first-party code (`patch_hub/`, `core/`, `web/`, `scripts/`,
 `tests/`, and `installer/`) is licensed under the permissive MIT License (see
 `LICENSE` in the root directory) and shipped in 100% plain-text source form so
 packaging, upgrading, and long-term maintenance remain completely free of
@@ -13,17 +13,17 @@ Machine-verifiable compliance and live Software Bill of Materials (`SBOM_LICENSE
 can be audited at any time via `python scripts/audit_compliance.py` or `GET /api/compliance`.
 
 ------------------------------------------------------------------------------
-0. Explicit Certification of Removed Viral / Non-Commercial Components (v2.1.0)
+0. Explicit Certification of Removed Viral / Non-Commercial Components (v1.0.0)
 ------------------------------------------------------------------------------
-PatchHub v2.1.0 explicitly certifies that the following components present in
-legacy pre-v2 builds have been 100% REMOVED from the codebase, Python runtime,
+CinePatchWorkbench v1.0.0 explicitly certifies that the following components present in
+legacy pre-release builds have been 100% REMOVED from the codebase, Python runtime,
 browser extension, and release archives:
   1. REMOVED `pykeepass` (GPL-3.0), `pycryptodomex`, and `construct` — replaced
      by first-party MIT `patch_hub/integrations/kdbx_pure.py` built solely on
      `cryptography` (Apache-2.0 / BSD-3-Clause) and `argon2-cffi` (MIT).
   2. REMOVED `PySide6` / `PySide6_Essentials` and `shiboken6` (LGPL-3.0 Qt6) —
      replaced by a zero-bloat native Edge/Chrome `--app` Web Workbench shell
-     (`patch_hub/desktop.py`) and MIT C# Win32 x64 launcher (`PatchHub.exe`).
+     (`patch_hub/desktop.py`) and MIT C# Win32 x64 launcher (`CinePatchWorkbench.exe`).
   3. REMOVED `ffmpeg-core.wasm` (`@ffmpeg/core`, GPL-2.0) and `@ffmpeg/ffmpeg`
      from `browser/ext/flow-ext.xpi` (`0` `.wasm` files remain inside the XPI,
      and external auto-update feed URL is cleared: `DEFAULT_UPDATE_FEED_URL = ''`).
@@ -79,8 +79,8 @@ and are hash-verified by `scripts/audit_compliance.py`:
 - Zero third-party commercial or copyrighted `.ttf` / `.otf` / `.woff` / `.woff2`
   font files and zero third-party stock icons or copyrighted artwork are bundled.
 - All UI graphics, canvas overlays, and application icons (`browser/app.ico`,
-  `installer/macos/PatchHub.icns`) are 100% first-party geometric vector/raster
-  assets covered by PatchHub's MIT License.
+  `installer/macos/CinePatchWorkbench.icns`) are 100% first-party geometric vector/raster
+  assets covered by CinePatchWorkbench's MIT License.
 
 ------------------------------------------------------------------------------
 3. Unmodified Mozilla Firefox ESR Runtime & Trademark Notice (`MPL-2.0`)
@@ -91,16 +91,16 @@ and are hash-verified by `scripts/audit_compliance.py`:
   * Official Upstream Source URL: https://hg.mozilla.org/releases/mozilla-esr153
   * Source Revision (SourceStamp): 44242c0bf7eef0918a458568730d8e36022e0743
   * Mozilla Trademark Non-Affiliation & Unmodified Binary Notice:
-    PatchHub bundles unmodified official Mozilla Firefox ESR executables with
+    CinePatchWorkbench bundles unmodified official Mozilla Firefox ESR executables with
     intact Mozilla detached cryptographic signatures (`firefox.exe.sig`,
     `xul.dll.sig`, `plugin-container.exe.sig`), configured solely through
     standard external enterprise policies (`distribution/policies.json`) and
-    AutoConfig (`mozilla.cfg`). PatchHub is an independent open-source project
+    AutoConfig (`mozilla.cfg`). CinePatchWorkbench is an independent open-source project
     and is NOT affiliated with, sponsored by, authorized by, or endorsed by the
     Mozilla Foundation or Mozilla Corporation. "Mozilla" and "Firefox" are
     registered trademarks of the Mozilla Foundation.
 
-- Bundled Multi-Account Extension (`browser/ext/flow-ext.xpi`, v2.0.1)
+- Bundled Multi-Account Extension (`browser/ext/flow-ext.xpi`, v2.1.2)
   * First-party automation extension with external auto-update feed disabled
     (`DEFAULT_UPDATE_FEED_URL = ''`) and zero embedded `.wasm` binaries.
 
@@ -120,17 +120,17 @@ and are hash-verified by `scripts/audit_compliance.py`:
     `libx265`, `libopencore-amrnb/wb`); upstream build scripts and exact library
     sources are published at https://github.com/PyAV-Org/pyav-ffmpeg.
 
-  [Why PatchHub Packaging, Upgrading & Maintenance Are 100% Compliant]
+  [Why CinePatchWorkbench Packaging, Upgrading & Maintenance Are 100% Compliant]
   1. Rendered Video Output Freedom: Under GPLv3 Section 0 & Section 2, running
      FFmpeg / PyAV to process videos NEVER extends GPL to rendered `.mp4`/`.mov`
      deliverables; users hold 100% commercial rights to all output videos.
-  2. Complete Source Transparency: PatchHub ships 100% of its first-party source
+  2. Complete Source Transparency: CinePatchWorkbench ships 100% of its first-party source
      code in plain text under the GPLv3-compatible MIT License (`LICENSE`),
      together with `licenses/GPL-3.0.txt` and official upstream FFmpeg 7.1 and
      PyAV 18.1.0 source URLs, satisfying GPLv3 redistribution requirements for
      packaging, in-place upgrades (`scripts/upgrade_app.py`), and maintenance.
   3. Optional LGPL-Only Hardware-Encoder Mode (for Closed-Source Forks):
-     PatchHub v2.1.0 prioritizes OS/GPU hardware encoders (`hevc_nvenc`,
+     CinePatchWorkbench v1.0.0 prioritizes OS/GPU hardware encoders (`hevc_nvenc`,
      `hevc_videotoolbox`, `hevc_qsv`, `hevc_amf` with direct `p010le` streaming,
      and `h264_nvenc` / `h264_videotoolbox` / `libopenh264` / `mpeg4` for CFR
      patch repair). To redistribute a closed-source derivative without GPLv3

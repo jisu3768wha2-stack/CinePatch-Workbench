@@ -93,14 +93,50 @@ def test_static_security_hardening_in_worker_mcp_uninstaller_and_macos() -> None
     assert "FileAttributes.ReparsePoint" in uninst_cs
 
     for mac_script in (
-        PATCHHUB_ROOT / "installer" / "macos" / "双击安装_Install_PatchHub.command",
+        PATCHHUB_ROOT / "installer" / "macos" / "Install_CinePatchWorkbench.command",
+        PATCHHUB_ROOT / "installer" / "macos" / "Uninstall_CinePatchWorkbench.command",
         PATCHHUB_ROOT / "安装与启动_macOS.command",
     ):
         raw = mac_script.read_bytes()
         assert b"\r\n" not in raw
         txt = raw.decode("utf-8")
         assert "/tmp/patchhub_firefox_esr.dmg" not in txt
-        assert "mktemp -d" in txt
+        if "Uninstall_" not in mac_script.name:
+            assert "mktemp -d" in txt
+
+
+def test_torch_runtime_bootstrapper_security_and_branding(tmp_path: Path) -> None:
+    import zipfile
+    from scripts import ensure_torch_runtime as etr
+
+    # Must enforce HTTPS official PyTorch host allowlist
+    with pytest.raises(ValueError):
+        etr._validate_pytorch_url("http://download.pytorch.org/whl/cpu/torch/")
+    with pytest.raises(ValueError):
+        etr._validate_pytorch_url("https://evil.example/torch-2.11.0-cp313-cp313-win_amd64.whl")
+    assert etr._validate_pytorch_url("https://download-r2.pytorch.org/whl/cu130/torch.whl").startswith("https://")
+
+    # Must reject Zip-Slip wheel entries
+    bad_whl = tmp_path / "evil.whl"
+    with zipfile.ZipFile(bad_whl, "w") as zf:
+        zf.writestr("../escape.txt", "pwn")
+    with pytest.raises(ValueError):
+        etr.extract_wheel_safely(bad_whl, tmp_path / "sp")
+
+    # Must detect already-installed torch cleanly
+    sp = tmp_path / "sp_ok"
+    assert etr.torch_ready(sp) is False
+    (sp / "torch").mkdir(parents=True)
+    (sp / "torchvision").mkdir(parents=True)
+    (sp / "torch" / "__init__.py").write_text("", encoding="utf-8")
+    (sp / "torchvision" / "__init__.py").write_text("", encoding="utf-8")
+    assert etr.torch_ready(sp) is True
+
+    # Rebranded English executables/icons present and legacy PatchHub binaries removed
+    assert (PATCHHUB_ROOT / "CinePatchWorkbench.exe").is_file()
+    assert not (PATCHHUB_ROOT / "PatchHub.exe").exists()
+    assert (PATCHHUB_ROOT / "installer" / "macos" / "CinePatchWorkbench.icns").is_file()
+    assert not (PATCHHUB_ROOT / "installer" / "macos" / "PatchHub.icns").exists()
 
 
 def test_updater_semver_ssrf_checksums_and_api(isolated_settings: Settings) -> None:

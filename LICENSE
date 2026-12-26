@@ -1,10 +1,10 @@
-MIT License (PatchHub First-Party Source Code)
-==============================================
+MIT License (CinePatchWorkbench / 影视补丁工作台 First-Party Source Code)
+========================================================================
 
-Copyright (c) 2026 PatchHub Contributors
+Copyright (c) 2026 CinePatchWorkbench Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of the PatchHub first-party software and associated documentation files
+of the CinePatchWorkbench first-party software and associated documentation files
 (including all first-party Python modules in `patch_hub/`, `core/`, `scripts/`,
 and `tests/`, Web Workbench HTML/CSS/JavaScript in `web/`, first-party shell
 launchers, and C# Windows launcher/setup/uninstaller sources in `installer/`),
@@ -25,7 +25,7 @@ DEALINGS IN THE SOFTWARE.
 ------------------------------------------------------------------------------
 Third-Party Components, AI Models & Bundled Runtime Notice
 ------------------------------------------------------------------------------
-PatchHub v2.1.0 bundles or interoperates with third-party open-source packages,
+CinePatchWorkbench (影视补丁工作台) v1.0.0 bundles or interoperates with third-party open-source packages,
 permissive commercial-safe AI models, unmodified Mozilla Firefox ESR binaries,
 and standalone FFmpeg / PyAV media codecs under their respective licenses:
 

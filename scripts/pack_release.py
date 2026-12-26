@@ -1,8 +1,8 @@
-"""Clean, privacy-audited dual-OS release file collector & portable packager for PatchHub v2.1.0.
+"""Clean, privacy-audited dual-OS release file collector & portable packager for CinePatchWorkbench v1.0.0.
 
 Provides secret scanning, portability auditing, and clean file collection used by both
-portable ZIP builds and `scripts/build_installers.py` (native Windows `.exe` Setup Wizard
-and native macOS Apple Silicon `PatchHub.app` installer archive).
+portable ZIP builds and `scripts/build_installers.py` (single-file Windows `.exe` Setup Wizard
+and native macOS Apple Silicon `CinePatchWorkbench.app` installer archive).
 """
 
 from __future__ import annotations
@@ -40,8 +40,16 @@ EXCLUDE_DIRS = {
 }
 
 EXCLUDE_DEAD_FILES = {
+    "PatchHub.exe",
+    "Uninstall_PatchHub.exe",
+    "影视补丁工作台.exe",
+    "installer/macos/PatchHub.icns",
+    "installer/macos/双击安装_Install_PatchHub.command",
+    "installer/macos/卸载_Uninstall_PatchHub.command",
     "installer/windows/bin/PatchHubSetupStub.exe",
     "installer/windows/bin/Uninstall_PatchHub.exe",
+    "installer/windows/bin/CinePatchWorkbenchSetupStub.exe",
+    "installer/windows/bin/Uninstall_CinePatchWorkbench.exe",
     "engine/studio.py",
     "engine/studio_qt.py",
     "engine/compositor_v3.py",
@@ -118,6 +126,8 @@ MACOS_EXCLUDE_PREFIXES = (
     "engine/models/",
     "browser/firefox/",
     "installer/windows/",
+    "CinePatchWorkbench.exe",
+    "Uninstall_CinePatchWorkbench.exe",
     "PatchHub.exe",
     "Uninstall_PatchHub.exe",
     "启动工作台_Windows.cmd",
@@ -221,10 +231,10 @@ def collect_release_files(
         seen_arcs.add(arc_posix)
 
     if target == "windows":
-        uninst_bin = root / "installer" / "windows" / "bin" / "Uninstall_PatchHub.exe"
-        if uninst_bin.is_file() and "Uninstall_PatchHub.exe" not in seen_arcs:
-            entries.append((uninst_bin, "Uninstall_PatchHub.exe"))
-            seen_arcs.add("Uninstall_PatchHub.exe")
+        uninst_bin = root / "installer" / "windows" / "bin" / "Uninstall_CinePatchWorkbench.exe"
+        if uninst_bin.is_file() and "Uninstall_CinePatchWorkbench.exe" not in seen_arcs:
+            entries.append((uninst_bin, "Uninstall_CinePatchWorkbench.exe"))
+            seen_arcs.add("Uninstall_CinePatchWorkbench.exe")
 
     if target == "macos":
         for src_rel, arc_rel in MACOS_KIT_MAP.items():
@@ -261,7 +271,7 @@ def _write_archive_atomic(
     try:
         with zipfile.ZipFile(tmp_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=compress_level, allowZip64=True) as zf:
             for src, rel_arc in entries:
-                arcname = f"PatchHub/{rel_arc}"
+                arcname = f"CinePatchWorkbench/{rel_arc}"
                 if rel_arc.lower().endswith(UNIX_EXEC_SUFFIXES):
                     raw = src.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
                     zi = zipfile.ZipInfo(arcname)
@@ -297,7 +307,7 @@ def _write_archive_atomic(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Audit or package PatchHub v2.1.0 portable archives.")
+    parser = argparse.ArgumentParser(description="Audit or package CinePatchWorkbench v1.0.0 portable archives.")
     parser.add_argument("--verify-only", action="store_true", help="Audit files and secrets without creating zip archives.")
     parser.add_argument("--target", choices=["windows", "macos", "both"], default="both", help="Target OS archive(s).")
     parser.add_argument("--out", type=str, default="", help="Optional explicit output zip path (single target only).")
@@ -335,7 +345,7 @@ def main() -> int:
                 zip_path = Path(args.out)
             else:
                 suffix = "Windows_x64" if tgt == "windows" else "macOS_AppleSilicon"
-                zip_path = out_dir / f"PatchHub_v{version}_{suffix}.zip"
+                zip_path = out_dir / f"CinePatchWorkbench_v{version}_{suffix}.zip"
             rep.update(_write_archive_atomic(entries, zip_path, compress_level=1 if tgt == "windows" else 4))
         reports.append(rep)
         if not ok:
@@ -347,7 +357,7 @@ def main() -> int:
         "\n[Compliance Notice] LICENSE (MIT) and THIRD_PARTY_LICENSES.txt document MPL-2.0 (unmodified Firefox ESR), "
         "GPLv3 (standalone FFmpeg/PyAV binaries), MIT (YuNet ONNX & kdbx_pure), "
         "and Apache-2.0 models (SAM 2.1). `pykeepass`, `PySide6`, `ffmpeg-core.wasm`, and NC weights "
-        "are 100% absent in PatchHub v2.1.0."
+        "are 100% absent in CinePatchWorkbench v1.0.0."
     )
     return 0 if overall_ok else 1
 
