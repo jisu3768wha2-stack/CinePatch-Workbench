@@ -1,9 +1,4 @@
-# 外挂 Skill 说明（直接编辑保存，下一条任务立即生效）
+# 外挂 Skill 说明
 
-- h3-multi-skill.md：用于 **H3多参考 / H3首尾帧** 的 Gemini 生成词优化规则。
-- h3-mv-skill.md：用于 **H3数字人（说话/唱歌持续对口型）** 的 Gemini 生成词优化规则。
-
-## 使用方法
-1. 直接用记事本、VS Code 或任意文本编辑器打开对应的 .md 文件修改并保存（UTF-8 编码）。
-2. **不需要重启浏览器，也不需要重载插件**：每次点击生成并开启「优化」时，系统都会实时读取这里的最新内容。
-3. 如果不小心删空或删除了某个 .md 文件，系统会自动回退到内置默认规则，不会报错中断任务。
+- `videokit-cloud-ai-skill.md`：云端 AI 视频工具接入与使用参考说明。
+- （合规说明：原第三方 `h3-multi-skill.md`、`h3-mv-skill.md` 与扩展内 Colab H3 工作流已于 v1.0.0 合规清理中彻底移除，不包含 MiniMax H3、`slmonker/selflift-Avatar` 或 `dseditor/minimax-h3-studio-assets` 等组件。）

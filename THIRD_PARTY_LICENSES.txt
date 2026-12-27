@@ -33,6 +33,11 @@ browser extension, and release archives:
      Depth-Anything-V2 Base / Large / Giant and any non-commercial face/matting
      checkpoints). Duplicate `engine/models/` has also been deduplicated into
      the single canonical `models/` directory.
+  5. REMOVED Colab H3 workflows (`src/colab-workflow.js`, `src/colab-workflow-l4.js`)
+     from `browser/ext/flow-ext.xpi`, along with all references to MiniMax H3
+     Community License weights, unlicensed repositories (`slmonker/selflift-Avatar`,
+     `dseditor/minimax-h3-studio-assets`), Colab ComfyUI custom nodes, and
+     third-party `browser/skills/h3-multi-skill.md` / `h3-mv-skill.md`.
 
 ------------------------------------------------------------------------------
 1. Bundled AI Models & Vision Classifiers (100% Commercial-Safe Permissive)
@@ -109,16 +114,13 @@ and are hash-verified by `scripts/audit_compliance.py`:
   * Provenance & License Notice: Derived from external upstream Firefox
     multi-account automation tooling (not first-party MIT code). External
     auto-update feed (`DEFAULT_UPDATE_FEED_URL = ''`), embedded `.wasm`
-    binaries, `dns.alidns.com`, `runninghub.cn`, and retired `dola.com` links
-    have been removed.
-  * Colab H3 Workflow & Commercial Redistribution Warning: `src/colab-workflow.js`
-    and `src/colab-workflow-l4.js` inside `flow-ext.xpi` reference third-party
-    Colab-downloaded models (including MiniMax H3 Community License weights with
-    regional exclusions for US/EU/UK/KR, and third-party ComfyUI nodes such as
-    GPL-3.0 `ComfyUI` / `ComfyUI-VideoHelperSuite` / `ComfyUI-KJNodes` and
-    unlicensed repositories). Do NOT commercially redistribute `browser/` or run
-    the Colab H3 workflow commercially without obtaining explicit upstream
-    copyright and regional model authorizations.
+    binaries, `dns.alidns.com`, `runninghub.cn`, retired `dola.com` links,
+    Colab H3 workflows (`src/colab-workflow.js`, `src/colab-workflow-l4.js`,
+    MiniMax H3 weights, `slmonker/selflift-Avatar`, `dseditor/minimax-h3-studio-assets`,
+    and Colab ComfyUI node downloads), and third-party `browser/skills/h3-*.md`
+    prompt files have ALL been 100% removed.
+  * Commercial Redistribution Note: Do NOT commercially redistribute `browser/`
+    without verifying upstream authorization for the remaining extension shell.
 
 - External Cloud AI Services (User-Authenticated; No Bundled Weights or Keys)
   * Supported platforms include Google Flow, Nano Banana, Google Gemini, Google

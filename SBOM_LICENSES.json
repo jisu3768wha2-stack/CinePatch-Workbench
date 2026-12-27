@@ -17,6 +17,7 @@
     "PySide6 / shiboken6 (LGPL-3.0)",
     "ffmpeg-core.wasm (GPL-2.0 in flow-ext.xpi)",
     "dns.alidns.com / runninghub.cn / retired dola.com links in flow-ext.xpi",
+    "Colab H3 workflows (src/colab-workflow.js, src/colab-workflow-l4.js), unlicensed slmonker/selflift-Avatar & dseditor/minimax-h3-studio-assets, MiniMax H3 Community License weights, and third-party browser/skills/h3-*.md",
     "CC-BY-NC-4.0 non-commercial AI weights"
   ],
   "ai_models": [
@@ -155,144 +156,10 @@
       "commercial_terms": "User-authenticated external service; governed by OpenAI ToS."
     }
   ],
-  "extension_external_references": [
-    {
-      "source_type": "github",
-      "repo": "Kosinkadink/ComfyUI-VideoHelperSuite",
-      "referenced_in": [
-        "src/colab-workflow-l4.js",
-        "src/colab-workflow.js"
-      ],
-      "license": "GPL-3.0",
-      "commercial_status": "conditional_runtime_download"
-    },
-    {
-      "source_type": "github",
-      "repo": "MieMieeeee/ComfyUI-Mie-Tela",
-      "referenced_in": [
-        "src/colab-workflow-l4.js"
-      ],
-      "license": "MIT declared in pyproject.toml (missing LICENSE file)",
-      "commercial_status": "conditional"
-    },
-    {
-      "source_type": "github",
-      "repo": "cloudflare/cloudflared",
-      "referenced_in": [
-        "src/colab-workflow-l4.js",
-        "src/colab-workflow.js"
-      ],
-      "license": "Apache-2.0 (verify release binary)",
-      "commercial_status": "conditional"
-    },
-    {
-      "source_type": "github",
-      "repo": "comfyanonymous/ComfyUI",
-      "referenced_in": [
-        "src/colab-workflow-l4.js",
-        "src/colab-workflow.js"
-      ],
-      "license": "GPL-3.0",
-      "commercial_status": "conditional_runtime_download"
-    },
-    {
-      "source_type": "github",
-      "repo": "jjkramhoeft/ComfyUI-Jjk-Nodes",
-      "referenced_in": [
-        "src/colab-workflow.js"
-      ],
-      "license": "MIT",
-      "commercial_status": "allowed"
-    },
-    {
-      "source_type": "github",
-      "repo": "kijai/ComfyUI-KJNodes",
-      "referenced_in": [
-        "src/colab-workflow.js"
-      ],
-      "license": "GPL-3.0",
-      "commercial_status": "conditional_runtime_download"
-    },
-    {
-      "source_type": "github",
-      "repo": "slmonker/selflift-Avatar",
-      "referenced_in": [
-        "src/colab-workflow.js"
-      ],
-      "license": "No license declared",
-      "commercial_status": "blocked_without_authorization"
-    },
-    {
-      "source_type": "github",
-      "repo": "yichengup/ComfyUI-YCNodes-MiniMax-H3",
-      "referenced_in": [
-        "src/colab-workflow.js"
-      ],
-      "license": "MIT",
-      "commercial_status": "allowed"
-    },
-    {
-      "source_type": "huggingface",
-      "repo": "Comfy-Org/MiniMax-H3",
-      "referenced_in": [
-        "src/colab-workflow-l4.js",
-        "src/colab-workflow.js"
-      ],
-      "license": "MiniMax H3 Community License (excludes US/EU/UK/KR)",
-      "commercial_status": "blocked_without_authorization"
-    },
-    {
-      "source_type": "huggingface",
-      "repo": "Comfy-Org/RelayVSR",
-      "referenced_in": [
-        "src/colab-workflow-l4.js"
-      ],
-      "license": "Apache-2.0",
-      "commercial_status": "allowed"
-    },
-    {
-      "source_type": "huggingface",
-      "repo": "ZhengmingYu/DMAD",
-      "referenced_in": [
-        "src/colab-workflow-l4.js",
-        "src/colab-workflow.js"
-      ],
-      "license": "MiniMax H3 Community License (minimax_h3 LoRA)",
-      "commercial_status": "blocked_without_authorization"
-    },
-    {
-      "source_type": "huggingface",
-      "repo": "dseditor/minimax-h3-studio-assets",
-      "referenced_in": [
-        "src/colab-workflow-l4.js",
-        "src/colab-workflow.js"
-      ],
-      "license": "Undeclared (attributed to upstream authors)",
-      "commercial_status": "blocked_without_authorization"
-    },
-    {
-      "source_type": "huggingface",
-      "repo": "sfumato-ai/MiniMax-H3-INT4",
-      "referenced_in": [
-        "src/colab-workflow-l4.js"
-      ],
-      "license": "Apache-2.0 (component) / subject to MiniMax H3 terms when paired with H3",
-      "commercial_status": "conditional"
-    },
-    {
-      "source_type": "huggingface",
-      "repo": "smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models",
-      "referenced_in": [
-        "src/colab-workflow-l4.js",
-        "src/colab-workflow.js"
-      ],
-      "license": "MiniMax H3 Community License (inherited; excludes US/EU/UK/KR)",
-      "commercial_status": "blocked_without_authorization"
-    }
-  ],
+  "extension_external_references": [],
   "commercial_readiness_notes": {
     "local_core_models": "Apache-2.0 / MIT / BSD-3-Clause — permissive for commercial use",
-    "extension_and_colab_h3": "browser/ext/flow-ext.xpi is derived from external upstream tooling and includes Colab H3 references (MiniMax H3 Community License excludes US/EU/UK/KR; slmonker/selflift-Avatar and dseditor/minimax-h3-studio-assets lack open-source licenses). Resolve before commercial redistribution.",
+    "extension_and_colab_h3": "Colab H3 workflows (src/colab-workflow.js, src/colab-workflow-l4.js), MiniMax H3 Community License weights, unlicensed slmonker/selflift-Avatar and dseditor/minimax-h3-studio-assets, Colab ComfyUI custom nodes, and browser/skills/h3-*.md have been 100% REMOVED from flow-ext.xpi and this repository. Note: browser/ext/flow-ext.xpi itself remains derived from external upstream browser automation tooling; verify upstream authorization before commercial redistribution of browser/.",
     "gpl_media_binaries": "Bundled FFmpeg 7.1 and PyAV av.libs include GPL-3.0 codecs (libx264/libx265). Provide full GPL-3.0 text and corresponding source for open-source distribution, or switch to LGPL builds for closed-source distribution."
   },
   "bundled_runtimes": [

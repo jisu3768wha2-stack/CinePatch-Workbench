@@ -204,6 +204,25 @@ BANNED_XPI_DOMAIN_TOKENS: tuple[str, ...] = (
     "fb-muse-dad32d.workers.dev",
 )
 
+BANNED_XPI_COLAB_H3_TOKENS: tuple[str, ...] = (
+    "selflift-avatar",
+    "dseditor/minimax-h3-studio-assets",
+    "smhfacct/minimax-h3",
+    "comfy-org/minimax-h3",
+    "sfumato-ai/minimax-h3",
+    "zhengmingyu/dmad",
+)
+
+BANNED_XPI_FILENAMES: tuple[str, ...] = (
+    "src/colab-workflow.js",
+    "src/colab-workflow-l4.js",
+)
+
+BANNED_SKILL_FILES: tuple[str, ...] = (
+    "browser/skills/h3-multi-skill.md",
+    "browser/skills/h3-mv-skill.md",
+)
+
 BANNED_PACKAGE_PREFIXES: tuple[str, ...] = (
     "pykeepass",
     "pyside6",
@@ -437,6 +456,8 @@ def _audit_xpi(xpi_path: Path) -> dict[str, Any]:
             names = zf.namelist()
             for n in names:
                 n_low = n.lower()
+                if n_low in BANNED_XPI_FILENAMES:
+                    issues.append(f"Removed Colab H3 workflow file still present in {xpi_path.name}: {n}")
                 if n_low.endswith(".wasm") or "ffmpeg-core" in n_low:
                     wasm_files.append(n)
                 if n_low.endswith((".js", ".json", ".html", ".css", ".md", ".txt")):
@@ -444,6 +465,9 @@ def _audit_xpi(xpi_path: Path) -> dict[str, Any]:
                     for tok in BANNED_XPI_DOMAIN_TOKENS:
                         if tok in txt_low:
                             banned_domain_hits.append({"file": n, "token": tok})
+                    for tok in BANNED_XPI_COLAB_H3_TOKENS:
+                        if tok in txt_low:
+                            issues.append(f"Disallowed Colab H3 reference ({tok}) inside {xpi_path.name}:{n}")
             if wasm_files:
                 issues.append(f"Banned WASM / ffmpeg-core files inside {xpi_path.name}: {wasm_files}")
             if banned_domain_hits:
@@ -520,6 +544,11 @@ def run_compliance_audit(root: Path = PATCHHUB_ROOT, write_sbom: bool = True) ->
         v_txt = voice_doc_p.read_text(encoding="utf-8", errors="ignore")
         if '"engine": "seed_vc"' in v_txt or "内置 Seed-VC v2" in v_txt:
             issues.append("browser/docs/VOICE_AND_FLOW_API_GUIDE.md must not claim bundled Seed-VC v2")
+
+    # Verify removed third-party H3 prompt skill files are absent
+    for rel_skill in BANNED_SKILL_FILES:
+        if (root / Path(rel_skill)).exists():
+            issues.append(f"Removed third-party H3 skill file still present: {rel_skill}")
 
     lic_dir = root / "licenses"
     if lic_dir.is_dir():
@@ -703,6 +732,7 @@ def run_compliance_audit(root: Path = PATCHHUB_ROOT, write_sbom: bool = True) ->
             "PySide6 / shiboken6 (LGPL-3.0)",
             "ffmpeg-core.wasm (GPL-2.0 in flow-ext.xpi)",
             "dns.alidns.com / runninghub.cn / retired dola.com links in flow-ext.xpi",
+            "Colab H3 workflows (src/colab-workflow.js, src/colab-workflow-l4.js), unlicensed slmonker/selflift-Avatar & dseditor/minimax-h3-studio-assets, MiniMax H3 Community License weights, and third-party browser/skills/h3-*.md",
             "CC-BY-NC-4.0 non-commercial AI weights",
         ],
         "ai_models": [
@@ -722,9 +752,11 @@ def run_compliance_audit(root: Path = PATCHHUB_ROOT, write_sbom: bool = True) ->
         "commercial_readiness_notes": {
             "local_core_models": "Apache-2.0 / MIT / BSD-3-Clause — permissive for commercial use",
             "extension_and_colab_h3": (
-                "browser/ext/flow-ext.xpi is derived from external upstream tooling and includes Colab H3 "
-                "references (MiniMax H3 Community License excludes US/EU/UK/KR; slmonker/selflift-Avatar "
-                "and dseditor/minimax-h3-studio-assets lack open-source licenses). Resolve before commercial redistribution."
+                "Colab H3 workflows (src/colab-workflow.js, src/colab-workflow-l4.js), MiniMax H3 Community License "
+                "weights, unlicensed slmonker/selflift-Avatar and dseditor/minimax-h3-studio-assets, Colab ComfyUI "
+                "custom nodes, and browser/skills/h3-*.md have been 100% REMOVED from flow-ext.xpi and this repository. "
+                "Note: browser/ext/flow-ext.xpi itself remains derived from external upstream browser automation tooling; "
+                "verify upstream authorization before commercial redistribution of browser/."
             ),
             "gpl_media_binaries": (
                 "Bundled FFmpeg 7.1 and PyAV av.libs include GPL-3.0 codecs (libx264/libx265). "

@@ -2,11 +2,11 @@
   "product": "CinePatchWorkbench",
   "version": "1.0.0",
   "license": "MIT",
-  "generated_at": "2026-12-26T22:17:38Z",
+  "generated_at": "2026-12-27T19:18:01Z",
   "files": {
     "VERSION": "4ca8bbd3c595ee306226c6996b32b8d47a900217c55a7ed0cfc868ee444f34f1",
     "LICENSE": "d62b6a559044491b3dad4e76db262a02a52f1aa62d011355d59f524a6799cae1",
-    "THIRD_PARTY_LICENSES.txt": "c72822431a0e0445e780e0e7474e79bd8fb276bd1bc65d1f49c0e9aa5b087d09",
+    "THIRD_PARTY_LICENSES.txt": "fcdc81ca2faccfc0851718478bc6cf60bb8163518188bdf4369588d0eb3b3b29",
     "pyproject.toml": "fa1a69e423703b46b353c7e47def003bfebef81a164d9d97cd2cfc8abb5d56ba",
     "config/settings.example.json": "bea3a71601829d9ad218d98cfe578822b9da99e1f8fc5563c709765e19e246e0",
     "patch_hub/__init__.py": "ad7fd6475b7d2d0b81fa44e7bdc05a76ba0d68794a47ac5ca21a696e0501b35f",
@@ -24,7 +24,7 @@
     "engine/io_v4.py": "01d8b71237aea2d944ad7598a669c93bf66916207115a923fff41d25639e508b",
     "scripts/run_cli.py": "6f0b28194477e52fd10871d5c60a2603152b145f162e780bd9a23f394efe1dde",
     "scripts/upgrade_app.py": "dc29102fddacb39fd6f2818d62422e9a4ba5226f3e96faadfe460fb83f6cb5af",
-    "scripts/audit_compliance.py": "648b33fa3b8492cd56ba7249b905a4959dd52b56f5929743ecbcf3055d5be9e8",
+    "scripts/audit_compliance.py": "f37486aab7390f0d825c61486e07a39e3d22c8b67ffc3837c0b98cd655256a6b",
     "scripts/ensure_torch_runtime.py": "eb84d699f4d276636016bb3481e9fa4381906bfc70cee7246d7e848b20706c70",
     "scripts/pack_release.py": "eb537234d0c626d175d8997086600a17fab958f78a5ddc584bb8f953ba8b2126",
     "models/face_detection_yunet_2023mar.onnx": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
@@ -32,7 +32,7 @@
   "checksums": {
     "VERSION": "4ca8bbd3c595ee306226c6996b32b8d47a900217c55a7ed0cfc868ee444f34f1",
     "LICENSE": "d62b6a559044491b3dad4e76db262a02a52f1aa62d011355d59f524a6799cae1",
-    "THIRD_PARTY_LICENSES.txt": "c72822431a0e0445e780e0e7474e79bd8fb276bd1bc65d1f49c0e9aa5b087d09",
+    "THIRD_PARTY_LICENSES.txt": "fcdc81ca2faccfc0851718478bc6cf60bb8163518188bdf4369588d0eb3b3b29",
     "pyproject.toml": "fa1a69e423703b46b353c7e47def003bfebef81a164d9d97cd2cfc8abb5d56ba",
     "config/settings.example.json": "bea3a71601829d9ad218d98cfe578822b9da99e1f8fc5563c709765e19e246e0",
     "patch_hub/__init__.py": "ad7fd6475b7d2d0b81fa44e7bdc05a76ba0d68794a47ac5ca21a696e0501b35f",
@@ -50,7 +50,7 @@
     "engine/io_v4.py": "01d8b71237aea2d944ad7598a669c93bf66916207115a923fff41d25639e508b",
     "scripts/run_cli.py": "6f0b28194477e52fd10871d5c60a2603152b145f162e780bd9a23f394efe1dde",
     "scripts/upgrade_app.py": "dc29102fddacb39fd6f2818d62422e9a4ba5226f3e96faadfe460fb83f6cb5af",
-    "scripts/audit_compliance.py": "648b33fa3b8492cd56ba7249b905a4959dd52b56f5929743ecbcf3055d5be9e8",
+    "scripts/audit_compliance.py": "f37486aab7390f0d825c61486e07a39e3d22c8b67ffc3837c0b98cd655256a6b",
     "scripts/ensure_torch_runtime.py": "eb84d699f4d276636016bb3481e9fa4381906bfc70cee7246d7e848b20706c70",
     "scripts/pack_release.py": "eb537234d0c626d175d8997086600a17fab958f78a5ddc584bb8f953ba8b2126",
     "models/face_detection_yunet_2023mar.onnx": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
